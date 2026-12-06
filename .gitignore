@@ -2,15 +2,19 @@
 .env
 *.pem
 *.key
+.streamlit/secrets.toml
 
-# Temporary Assets & Caches
+# Runtime caches
 assets/audio_outputs/*.mp3
+assets/audio_outputs/*.part
 __pycache__/
+*.pyc
 .pytest_cache/
 .DS_Store
 
-# Streamlit Local Runtime
-.streamlit/secrets.toml
+# Training artefacts that are too large / re-creatable
+outputs/
+ml/cache/
 
 # Virtual Environments
 venv/

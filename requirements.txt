@@ -1,7 +1,10 @@
-streamlit
-torch
-torchvision
-transformers
+# Runtime dependencies for the Streamlit app (python -m pip install -r requirements.txt)
+streamlit>=1.40
+torch>=2.2
+torchvision>=0.17
+numpy
+pandas
 pillow
+altair
+matplotlib
 edge-tts
-asyncio

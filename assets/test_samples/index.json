@@ -1,0 +1,662 @@
+[
+ {
+  "file": "lab__Apple___Apple_scab__1.jpg",
+  "source": "lab",
+  "true_label": "Apple___Apple_scab"
+ },
+ {
+  "file": "lab__Apple___Apple_scab__2.jpg",
+  "source": "lab",
+  "true_label": "Apple___Apple_scab"
+ },
+ {
+  "file": "lab__Apple___Black_rot__1.jpg",
+  "source": "lab",
+  "true_label": "Apple___Black_rot"
+ },
+ {
+  "file": "lab__Apple___Black_rot__2.jpg",
+  "source": "lab",
+  "true_label": "Apple___Black_rot"
+ },
+ {
+  "file": "lab__Apple___Cedar_apple_rust__1.jpg",
+  "source": "lab",
+  "true_label": "Apple___Cedar_apple_rust"
+ },
+ {
+  "file": "lab__Apple___Cedar_apple_rust__2.jpg",
+  "source": "lab",
+  "true_label": "Apple___Cedar_apple_rust"
+ },
+ {
+  "file": "lab__Apple___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Apple___healthy"
+ },
+ {
+  "file": "lab__Apple___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Apple___healthy"
+ },
+ {
+  "file": "lab__Blueberry___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Blueberry___healthy"
+ },
+ {
+  "file": "lab__Blueberry___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Blueberry___healthy"
+ },
+ {
+  "file": "lab__Cherry_including_sour___Powdery_mildew__1.jpg",
+  "source": "lab",
+  "true_label": "Cherry_(including_sour)___Powdery_mildew"
+ },
+ {
+  "file": "lab__Cherry_including_sour___Powdery_mildew__2.jpg",
+  "source": "lab",
+  "true_label": "Cherry_(including_sour)___Powdery_mildew"
+ },
+ {
+  "file": "lab__Cherry_including_sour___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Cherry_(including_sour)___healthy"
+ },
+ {
+  "file": "lab__Cherry_including_sour___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Cherry_(including_sour)___healthy"
+ },
+ {
+  "file": "lab__Corn_maize___Cercospora_leaf_spot_Gray_leaf_spot__1.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+ },
+ {
+  "file": "lab__Corn_maize___Cercospora_leaf_spot_Gray_leaf_spot__2.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+ },
+ {
+  "file": "lab__Corn_maize___Common_rust___1.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Common_rust_"
+ },
+ {
+  "file": "lab__Corn_maize___Common_rust___2.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Common_rust_"
+ },
+ {
+  "file": "lab__Corn_maize___Northern_Leaf_Blight__1.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Northern_Leaf_Blight"
+ },
+ {
+  "file": "lab__Corn_maize___Northern_Leaf_Blight__2.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___Northern_Leaf_Blight"
+ },
+ {
+  "file": "lab__Corn_maize___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___healthy"
+ },
+ {
+  "file": "lab__Corn_maize___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Corn_(maize)___healthy"
+ },
+ {
+  "file": "lab__Grape___Black_rot__1.jpg",
+  "source": "lab",
+  "true_label": "Grape___Black_rot"
+ },
+ {
+  "file": "lab__Grape___Black_rot__2.jpg",
+  "source": "lab",
+  "true_label": "Grape___Black_rot"
+ },
+ {
+  "file": "lab__Grape___Esca_Black_Measles__1.jpg",
+  "source": "lab",
+  "true_label": "Grape___Esca_(Black_Measles)"
+ },
+ {
+  "file": "lab__Grape___Esca_Black_Measles__2.jpg",
+  "source": "lab",
+  "true_label": "Grape___Esca_(Black_Measles)"
+ },
+ {
+  "file": "lab__Grape___Leaf_blight_Isariopsis_Leaf_Spot__1.jpg",
+  "source": "lab",
+  "true_label": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+ },
+ {
+  "file": "lab__Grape___Leaf_blight_Isariopsis_Leaf_Spot__2.jpg",
+  "source": "lab",
+  "true_label": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+ },
+ {
+  "file": "lab__Grape___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Grape___healthy"
+ },
+ {
+  "file": "lab__Grape___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Grape___healthy"
+ },
+ {
+  "file": "lab__Orange___Haunglongbing_Citrus_greening__1.jpg",
+  "source": "lab",
+  "true_label": "Orange___Haunglongbing_(Citrus_greening)"
+ },
+ {
+  "file": "lab__Orange___Haunglongbing_Citrus_greening__2.jpg",
+  "source": "lab",
+  "true_label": "Orange___Haunglongbing_(Citrus_greening)"
+ },
+ {
+  "file": "lab__Peach___Bacterial_spot__1.jpg",
+  "source": "lab",
+  "true_label": "Peach___Bacterial_spot"
+ },
+ {
+  "file": "lab__Peach___Bacterial_spot__2.jpg",
+  "source": "lab",
+  "true_label": "Peach___Bacterial_spot"
+ },
+ {
+  "file": "lab__Peach___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Peach___healthy"
+ },
+ {
+  "file": "lab__Peach___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Peach___healthy"
+ },
+ {
+  "file": "lab__Pepper_bell___Bacterial_spot__1.jpg",
+  "source": "lab",
+  "true_label": "Pepper,_bell___Bacterial_spot"
+ },
+ {
+  "file": "lab__Pepper_bell___Bacterial_spot__2.jpg",
+  "source": "lab",
+  "true_label": "Pepper,_bell___Bacterial_spot"
+ },
+ {
+  "file": "lab__Pepper_bell___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Pepper,_bell___healthy"
+ },
+ {
+  "file": "lab__Pepper_bell___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Pepper,_bell___healthy"
+ },
+ {
+  "file": "lab__Potato___Early_blight__1.jpg",
+  "source": "lab",
+  "true_label": "Potato___Early_blight"
+ },
+ {
+  "file": "lab__Potato___Early_blight__2.jpg",
+  "source": "lab",
+  "true_label": "Potato___Early_blight"
+ },
+ {
+  "file": "lab__Potato___Late_blight__1.jpg",
+  "source": "lab",
+  "true_label": "Potato___Late_blight"
+ },
+ {
+  "file": "lab__Potato___Late_blight__2.jpg",
+  "source": "lab",
+  "true_label": "Potato___Late_blight"
+ },
+ {
+  "file": "lab__Potato___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Potato___healthy"
+ },
+ {
+  "file": "lab__Potato___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Potato___healthy"
+ },
+ {
+  "file": "lab__Raspberry___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Raspberry___healthy"
+ },
+ {
+  "file": "lab__Raspberry___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Raspberry___healthy"
+ },
+ {
+  "file": "lab__Soybean___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Soybean___healthy"
+ },
+ {
+  "file": "lab__Soybean___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Soybean___healthy"
+ },
+ {
+  "file": "lab__Squash___Powdery_mildew__1.jpg",
+  "source": "lab",
+  "true_label": "Squash___Powdery_mildew"
+ },
+ {
+  "file": "lab__Squash___Powdery_mildew__2.jpg",
+  "source": "lab",
+  "true_label": "Squash___Powdery_mildew"
+ },
+ {
+  "file": "lab__Strawberry___Leaf_scorch__1.jpg",
+  "source": "lab",
+  "true_label": "Strawberry___Leaf_scorch"
+ },
+ {
+  "file": "lab__Strawberry___Leaf_scorch__2.jpg",
+  "source": "lab",
+  "true_label": "Strawberry___Leaf_scorch"
+ },
+ {
+  "file": "lab__Strawberry___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Strawberry___healthy"
+ },
+ {
+  "file": "lab__Strawberry___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Strawberry___healthy"
+ },
+ {
+  "file": "lab__Tomato___Bacterial_spot__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Bacterial_spot"
+ },
+ {
+  "file": "lab__Tomato___Bacterial_spot__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Bacterial_spot"
+ },
+ {
+  "file": "lab__Tomato___Early_blight__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Early_blight"
+ },
+ {
+  "file": "lab__Tomato___Early_blight__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Early_blight"
+ },
+ {
+  "file": "lab__Tomato___Late_blight__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Late_blight"
+ },
+ {
+  "file": "lab__Tomato___Late_blight__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Late_blight"
+ },
+ {
+  "file": "lab__Tomato___Leaf_Mold__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Leaf_Mold"
+ },
+ {
+  "file": "lab__Tomato___Leaf_Mold__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Leaf_Mold"
+ },
+ {
+  "file": "lab__Tomato___Septoria_leaf_spot__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Septoria_leaf_spot"
+ },
+ {
+  "file": "lab__Tomato___Septoria_leaf_spot__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Septoria_leaf_spot"
+ },
+ {
+  "file": "lab__Tomato___Spider_mites_Two-spotted_spider_mite__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Spider_mites Two-spotted_spider_mite"
+ },
+ {
+  "file": "lab__Tomato___Spider_mites_Two-spotted_spider_mite__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Spider_mites Two-spotted_spider_mite"
+ },
+ {
+  "file": "lab__Tomato___Target_Spot__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Target_Spot"
+ },
+ {
+  "file": "lab__Tomato___Target_Spot__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Target_Spot"
+ },
+ {
+  "file": "lab__Tomato___Tomato_Yellow_Leaf_Curl_Virus__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+ },
+ {
+  "file": "lab__Tomato___Tomato_Yellow_Leaf_Curl_Virus__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+ },
+ {
+  "file": "lab__Tomato___Tomato_mosaic_virus__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Tomato_mosaic_virus"
+ },
+ {
+  "file": "lab__Tomato___Tomato_mosaic_virus__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___Tomato_mosaic_virus"
+ },
+ {
+  "file": "lab__Tomato___healthy__1.jpg",
+  "source": "lab",
+  "true_label": "Tomato___healthy"
+ },
+ {
+  "file": "lab__Tomato___healthy__2.jpg",
+  "source": "lab",
+  "true_label": "Tomato___healthy"
+ },
+ {
+  "file": "lab__Not_a_leaf__1.jpg",
+  "source": "lab",
+  "true_label": "Not_a_leaf"
+ },
+ {
+  "file": "lab__Not_a_leaf__2.jpg",
+  "source": "lab",
+  "true_label": "Not_a_leaf"
+ },
+ {
+  "file": "field__Grape___Black_rot__1.jpg",
+  "source": "field",
+  "true_label": "Grape___Black_rot"
+ },
+ {
+  "file": "field__Pepper_bell___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Pepper,_bell___healthy"
+ },
+ {
+  "file": "field__Raspberry___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Raspberry___healthy"
+ },
+ {
+  "file": "field__Tomato___Leaf_Mold__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Leaf_Mold"
+ },
+ {
+  "file": "field__Tomato___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___healthy"
+ },
+ {
+  "file": "field__Corn_maize___Common_rust___1.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Common_rust_"
+ },
+ {
+  "file": "field__Pepper_bell___Bacterial_spot__1.jpg",
+  "source": "field",
+  "true_label": "Pepper,_bell___Bacterial_spot"
+ },
+ {
+  "file": "field__Grape___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Grape___healthy"
+ },
+ {
+  "file": "field__Cherry_including_sour___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Cherry_(including_sour)___healthy"
+ },
+ {
+  "file": "field__Apple___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Apple___healthy"
+ },
+ {
+  "file": "field__Squash___Powdery_mildew__1.jpg",
+  "source": "field",
+  "true_label": "Squash___Powdery_mildew"
+ },
+ {
+  "file": "field__Peach___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Peach___healthy"
+ },
+ {
+  "file": "field__Potato___Early_blight__1.jpg",
+  "source": "field",
+  "true_label": "Potato___Early_blight"
+ },
+ {
+  "file": "field__Potato___Early_blight__2.jpg",
+  "source": "field",
+  "true_label": "Potato___Early_blight"
+ },
+ {
+  "file": "field__Tomato___Bacterial_spot__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Bacterial_spot"
+ },
+ {
+  "file": "field__Potato___Late_blight__1.jpg",
+  "source": "field",
+  "true_label": "Potato___Late_blight"
+ },
+ {
+  "file": "field__Potato___Late_blight__2.jpg",
+  "source": "field",
+  "true_label": "Potato___Late_blight"
+ },
+ {
+  "file": "field__Blueberry___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Blueberry___healthy"
+ },
+ {
+  "file": "field__Blueberry___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Blueberry___healthy"
+ },
+ {
+  "file": "field__Corn_maize___Northern_Leaf_Blight__1.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Northern_Leaf_Blight"
+ },
+ {
+  "file": "field__Tomato___Tomato_mosaic_virus__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Tomato_mosaic_virus"
+ },
+ {
+  "file": "field__Corn_maize___Cercospora_leaf_spot_Gray_leaf_spot__1.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+ },
+ {
+  "file": "field__Apple___Cedar_apple_rust__1.jpg",
+  "source": "field",
+  "true_label": "Apple___Cedar_apple_rust"
+ },
+ {
+  "file": "field__Apple___Cedar_apple_rust__2.jpg",
+  "source": "field",
+  "true_label": "Apple___Cedar_apple_rust"
+ },
+ {
+  "file": "field__Pepper_bell___Bacterial_spot__2.jpg",
+  "source": "field",
+  "true_label": "Pepper,_bell___Bacterial_spot"
+ },
+ {
+  "file": "field__Cherry_including_sour___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Cherry_(including_sour)___healthy"
+ },
+ {
+  "file": "field__Tomato___Septoria_leaf_spot__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Septoria_leaf_spot"
+ },
+ {
+  "file": "field__Tomato___Septoria_leaf_spot__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Septoria_leaf_spot"
+ },
+ {
+  "file": "field__Tomato___Leaf_Mold__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Leaf_Mold"
+ },
+ {
+  "file": "field__Raspberry___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Raspberry___healthy"
+ },
+ {
+  "file": "field__Apple___Apple_scab__1.jpg",
+  "source": "field",
+  "true_label": "Apple___Apple_scab"
+ },
+ {
+  "file": "field__Soybean___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Soybean___healthy"
+ },
+ {
+  "file": "field__Soybean___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Soybean___healthy"
+ },
+ {
+  "file": "field__Corn_maize___Northern_Leaf_Blight__2.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Northern_Leaf_Blight"
+ },
+ {
+  "file": "field__Peach___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Peach___healthy"
+ },
+ {
+  "file": "field__Apple___Apple_scab__2.jpg",
+  "source": "field",
+  "true_label": "Apple___Apple_scab"
+ },
+ {
+  "file": "field__Tomato___Late_blight__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Late_blight"
+ },
+ {
+  "file": "field__Tomato___Bacterial_spot__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Bacterial_spot"
+ },
+ {
+  "file": "field__Grape___Black_rot__2.jpg",
+  "source": "field",
+  "true_label": "Grape___Black_rot"
+ },
+ {
+  "file": "field__Tomato___Tomato_mosaic_virus__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Tomato_mosaic_virus"
+ },
+ {
+  "file": "field__Pepper_bell___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Pepper,_bell___healthy"
+ },
+ {
+  "file": "field__Tomato___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___healthy"
+ },
+ {
+  "file": "field__Tomato___Early_blight__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Early_blight"
+ },
+ {
+  "file": "field__Strawberry___healthy__1.jpg",
+  "source": "field",
+  "true_label": "Strawberry___healthy"
+ },
+ {
+  "file": "field__Strawberry___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Strawberry___healthy"
+ },
+ {
+  "file": "field__Corn_maize___Common_rust___2.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Common_rust_"
+ },
+ {
+  "file": "field__Squash___Powdery_mildew__2.jpg",
+  "source": "field",
+  "true_label": "Squash___Powdery_mildew"
+ },
+ {
+  "file": "field__Tomato___Tomato_Yellow_Leaf_Curl_Virus__1.jpg",
+  "source": "field",
+  "true_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+ },
+ {
+  "file": "field__Tomato___Tomato_Yellow_Leaf_Curl_Virus__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+ },
+ {
+  "file": "field__Grape___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Grape___healthy"
+ },
+ {
+  "file": "field__Tomato___Late_blight__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Late_blight"
+ },
+ {
+  "file": "field__Tomato___Early_blight__2.jpg",
+  "source": "field",
+  "true_label": "Tomato___Early_blight"
+ },
+ {
+  "file": "field__Apple___healthy__2.jpg",
+  "source": "field",
+  "true_label": "Apple___healthy"
+ },
+ {
+  "file": "field__Corn_maize___Cercospora_leaf_spot_Gray_leaf_spot__2.jpg",
+  "source": "field",
+  "true_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+ }
+]

@@ -1,3 +1,0 @@
-"""
-KisanSathi AI - Utils Package
-"""

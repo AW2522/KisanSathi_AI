@@ -1,44 +1,436 @@
 {
-  "Tomato___Late_blight": {
-    "disease_name_en": "Tomato Late Blight",
-    "disease_name_ur": "ٹماٹر کی لیٹ بلائٹ (Late Blight)",
-    "severity": "High",
-    "badge_color": "#FF4B4B",
-    "remedy_text_ur": "آپ کی ٹماٹر کی فصل میں لیٹ بلائٹ کی بیماری ہے۔ اس کے فوری علاج کے لیے 2 دن کے اندر کاپر فنگسائڈ (Copper Fungicide) کا اسپرے کریں اور کھیت میں زیادہ پانی کھڑا رہنے سے پرہیز کریں۔"
+  "_meta": {
+    "description": "KisanSathi AI disease knowledge base. Keys match the model's class labels exactly (PlantVillage label names + Not_a_leaf).",
+    "severity_levels": ["None", "Low", "Medium", "High", "Critical"],
+    "disclaimer_en": "Advisory only. Always read the pesticide label and consult your local Agriculture Extension officer before spraying.",
+    "disclaimer_ur": "یہ صرف مشورہ ہے۔ اسپرے سے پہلے دوائی کا لیبل ضرور پڑھیں اور اپنے علاقے کے محکمہ زراعت (توسیع) کے افسر سے مشورہ کریں۔"
   },
-  "Tomato___Early_blight": {
-    "disease_name_en": "Tomato Early Blight",
-    "disease_name_ur": "ٹماٹر کی ارلی بلائٹ (Early Blight)",
-    "severity": "Medium",
-    "badge_color": "#FFA500",
-    "remedy_text_ur": "آپ کی ٹماٹر کی فصل میں ارلی بلائٹ کے اثرات ہیں۔ پودوں کے متاثرہ پتوں کو کاٹ کر ضائع کر دیں اور کاپر فنگسائڈ یا منکوزیب (Mancozeb) کا اسپرے کریں۔"
+  "Apple___Apple_scab": {
+    "crop_en": "Apple", "crop_ur": "سیب",
+    "disease_en": "Apple Scab", "disease_ur": "سیب کا اسکیب (کھرنڈ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Olive-green to black velvety spots on leaves and fruit caused by the fungus Venturia inaequalis.",
+    "summary_ur": "سیب کے پتوں اور پھل پر زیتونی سے سیاہ دھبے ہیں، یہ ایک فنگس کی بیماری ہے۔",
+    "treatment_en": ["Spray Captan or Mancozeb (2–2.5 g per litre) every 7–10 days in wet weather.", "Myclobutanil can be used for stronger curative control.", "Rake and destroy fallen infected leaves."],
+    "treatment_ur": ["گیلے موسم میں ہر سات سے دس دن بعد کیپٹان یا منکوزیب ڈھائی گرام فی لیٹر پانی میں ملا کر اسپرے کریں۔", "زیادہ حملے کی صورت میں مائیکلوبیوٹانل استعمال کریں۔", "گرے ہوئے متاثرہ پتے اکٹھے کر کے تلف کر دیں۔"],
+    "prevention_en": ["Prune trees to improve air flow and sunlight.", "Plant scab-resistant varieties.", "Clean up leaf litter before spring."],
+    "prevention_ur": ["ہوا اور دھوپ کے لیے درختوں کی کانٹ چھانٹ کریں۔", "بیماری کے خلاف مزاحمت رکھنے والی اقسام لگائیں۔", "بہار سے پہلے باغ سے گرے پتے صاف کریں۔"]
   },
-  "Potato___Late_blight": {
-    "disease_name_en": "Potato Late Blight",
-    "disease_name_ur": "آلو کی لیٹ بلائٹ (Late Blight)",
-    "severity": "High",
-    "badge_color": "#FF4B4B",
-    "remedy_text_ur": "آلو کی فصل میں لیٹ بلائٹ کا حملہ ہے۔ فوری طور پر نائٹروجن والی کھاد کا استعمال روکیں اور تجویز کردہ فنگسائڈ کا اسپرے کریں تاکہ جھلسائو کو روکا جا سکے۔"
+  "Apple___Black_rot": {
+    "crop_en": "Apple", "crop_ur": "سیب",
+    "disease_en": "Apple Black Rot", "disease_ur": "سیب کا بلیک راٹ (سیاہ گلن)",
+    "category": "Fungal", "severity": "High",
+    "summary_en": "Purple-bordered 'frog-eye' leaf spots and rotting fruit caused by Botryosphaeria obtusa.",
+    "summary_ur": "سیب کے پتوں پر جامنی کنارے والے دھبے اور پھل کا گلنا، یہ فنگس کی بیماری ہے۔",
+    "treatment_en": ["Cut out cankered branches and remove mummified fruit.", "Spray Captan or Thiophanate-methyl from bloom to harvest at label intervals.", "Burn or bury all pruned infected material."],
+    "treatment_ur": ["متاثرہ شاخیں کاٹ دیں اور سوکھے ہوئے پھل اتار دیں۔", "پھول آنے سے برداشت تک کیپٹان یا تھایوفینیٹ میتھائل کا اسپرے کریں۔", "کٹی ہوئی متاثرہ لکڑی کو جلا دیں یا دبا دیں۔"],
+    "prevention_en": ["Keep orchard free of dead wood.", "Avoid tree wounds and stress.", "Maintain balanced fertilisation."],
+    "prevention_ur": ["باغ کو سوکھی لکڑی سے پاک رکھیں۔", "درختوں کو زخمی ہونے سے بچائیں۔", "متوازن کھاد استعمال کریں۔"]
+  },
+  "Apple___Cedar_apple_rust": {
+    "crop_en": "Apple", "crop_ur": "سیب",
+    "disease_en": "Cedar Apple Rust", "disease_ur": "سیب کی زنگ (سیڈر ایپل رسٹ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Bright orange-yellow spots on leaves; the fungus alternates between apple and juniper/cedar trees.",
+    "summary_ur": "سیب کے پتوں پر نارنجی پیلے دھبے ہیں، یہ زنگ کی فنگس ہے جو صنوبر کے درختوں سے آتی ہے۔",
+    "treatment_en": ["Spray Myclobutanil or Mancozeb from pink-bud stage, repeat every 7–10 days.", "Remove heavily infected leaves.", "Remove galls from nearby juniper/cedar trees."],
+    "treatment_ur": ["کلیاں گلابی ہونے پر مائیکلوبیوٹانل یا منکوزیب کا اسپرے کریں اور سات سے دس دن بعد دہرائیں۔", "شدید متاثرہ پتے توڑ دیں۔", "قریبی صنوبر کے درختوں سے بیماری کی گانٹھیں ہٹا دیں۔"],
+    "prevention_en": ["Avoid planting junipers near apple orchards.", "Use rust-resistant apple varieties.", "Monitor leaves during spring rains."],
+    "prevention_ur": ["سیب کے باغ کے قریب صنوبر نہ لگائیں۔", "زنگ کے خلاف مزاحم اقسام لگائیں۔", "بہار کی بارشوں میں پتوں کا معائنہ کرتے رہیں۔"]
+  },
+  "Apple___healthy": {
+    "crop_en": "Apple", "crop_ur": "سیب",
+    "disease_en": "Healthy Apple Leaf", "disease_ur": "سیب کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The apple leaf looks healthy.",
+    "summary_ur": "مبارک ہو، آپ کا سیب کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Continue regular irrigation and balanced fertiliser.", "Inspect leaves weekly."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "باقاعدہ آبپاشی اور متوازن کھاد جاری رکھیں۔", "ہر ہفتے پتوں کا معائنہ کریں۔"],
+    "prevention_en": ["Prune annually for airflow.", "Keep the orchard floor clean.", "Scout during humid weather."],
+    "prevention_ur": ["ہر سال کانٹ چھانٹ کریں۔", "باغ کی زمین صاف رکھیں۔", "مرطوب موسم میں نگرانی بڑھا دیں۔"]
+  },
+  "Blueberry___healthy": {
+    "crop_en": "Blueberry", "crop_ur": "بلو بیری",
+    "disease_en": "Healthy Blueberry Leaf", "disease_ur": "بلو بیری کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The blueberry leaf looks healthy.",
+    "summary_ur": "آپ کا بلو بیری کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Keep soil acidic and moist.", "Mulch around plants."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "مٹی کو تیزابی اور نم رکھیں۔", "پودوں کے گرد ملچ بچھائیں۔"],
+    "prevention_en": ["Water at the base, not on leaves.", "Remove dead canes.", "Inspect regularly."],
+    "prevention_ur": ["پانی جڑوں میں دیں، پتوں پر نہیں۔", "سوکھی شاخیں کاٹ دیں۔", "باقاعدہ معائنہ کریں۔"]
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "crop_en": "Cherry", "crop_ur": "چیری",
+    "disease_en": "Cherry Powdery Mildew", "disease_ur": "چیری کی سفوفی پھپھوندی (پاؤڈری ملڈیو)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "White powdery fungal growth on young leaves that causes curling and distortion.",
+    "summary_ur": "چیری کے نئے پتوں پر سفید پاؤڈر جیسی پھپھوندی ہے جس سے پتے مڑ جاتے ہیں۔",
+    "treatment_en": ["Spray wettable Sulphur (2–3 g per litre) or Myclobutanil.", "Potassium bicarbonate or neem oil work as organic options.", "Prune and destroy infected shoots."],
+    "treatment_ur": ["گندھک (سلفر) دو سے تین گرام فی لیٹر یا مائیکلوبیوٹانل کا اسپرے کریں۔", "نامیاتی طریقے کے لیے نیم کا تیل یا پوٹاشیم بائی کاربونیٹ استعمال کریں۔", "متاثرہ شاخیں کاٹ کر تلف کریں۔"],
+    "prevention_en": ["Improve air circulation by pruning.", "Avoid excess nitrogen.", "Avoid overhead watering."],
+    "prevention_ur": ["کانٹ چھانٹ سے ہوا کا گزر بہتر بنائیں۔", "نائٹروجن کھاد زیادہ نہ ڈالیں۔", "اوپر سے پانی نہ چھڑکیں۔"]
+  },
+  "Cherry_(including_sour)___healthy": {
+    "crop_en": "Cherry", "crop_ur": "چیری",
+    "disease_en": "Healthy Cherry Leaf", "disease_ur": "چیری کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The cherry leaf looks healthy.",
+    "summary_ur": "آپ کا چیری کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Maintain regular care.", "Scout in humid weather."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "باقاعدہ دیکھ بھال جاری رکھیں۔", "مرطوب موسم میں معائنہ کریں۔"],
+    "prevention_en": ["Prune for airflow.", "Remove fallen leaves.", "Balanced fertilisation."],
+    "prevention_ur": ["ہوا کے لیے کانٹ چھانٹ کریں۔", "گرے پتے صاف کریں۔", "متوازن کھاد ڈالیں۔"]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "crop_en": "Maize (Corn)", "crop_ur": "مکئی",
+    "disease_en": "Maize Gray Leaf Spot", "disease_ur": "مکئی کا گرے لیف اسپاٹ (خاکستری دھبے)",
+    "category": "Fungal", "severity": "High",
+    "summary_en": "Long rectangular grey-tan lesions between leaf veins caused by Cercospora zeae-maydis.",
+    "summary_ur": "مکئی کے پتوں پر رگوں کے درمیان لمبے خاکستری دھبے ہیں، یہ فنگس کی بیماری ہے۔",
+    "treatment_en": ["Spray Azoxystrobin + Propiconazole at early disease stage.", "Repeat after 14 days if humid weather continues.", "Remove heavily infected lower leaves."],
+    "treatment_ur": ["بیماری کے شروع میں ایزوکسی اسٹروبن اور پروپیکونازول کا اسپرے کریں۔", "اگر موسم مرطوب رہے تو چودہ دن بعد اسپرے دہرائیں۔", "شدید متاثرہ نچلے پتے توڑ دیں۔"],
+    "prevention_en": ["Rotate maize with non-cereal crops.", "Bury or remove crop residue.", "Grow resistant hybrids."],
+    "prevention_ur": ["مکئی کے بعد دوسری فصل کاشت کریں۔", "پچھلی فصل کی باقیات زمین میں دبا دیں۔", "مزاحم ہائبرڈ اقسام لگائیں۔"]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "crop_en": "Maize (Corn)", "crop_ur": "مکئی",
+    "disease_en": "Maize Common Rust", "disease_ur": "مکئی کی عام زنگ (کامن رسٹ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Small brick-red powdery pustules on both leaf surfaces caused by Puccinia sorghi.",
+    "summary_ur": "مکئی کے پتوں پر اینٹ جیسے سرخ رنگ کے چھوٹے پاؤڈر والے دانے ہیں، یہ زنگ کی بیماری ہے۔",
+    "treatment_en": ["Spray Propiconazole or Azoxystrobin if pustules appear before tasseling.", "Mancozeb (2.5 g per litre) can be used as a protectant.", "Monitor spread every 3–4 days."],
+    "treatment_ur": ["اگر بور نکلنے سے پہلے دانے نظر آئیں تو پروپیکونازول یا ایزوکسی اسٹروبن کا اسپرے کریں۔", "بچاؤ کے لیے منکوزیب ڈھائی گرام فی لیٹر استعمال کریں۔", "ہر تین چار دن بعد پھیلاؤ چیک کریں۔"],
+    "prevention_en": ["Grow rust-resistant hybrids.", "Plant early to avoid peak rust season.", "Avoid excess nitrogen."],
+    "prevention_ur": ["زنگ کے خلاف مزاحم ہائبرڈ لگائیں۔", "جلدی کاشت کریں تاکہ زنگ کے موسم سے بچا جا سکے۔", "زیادہ نائٹروجن نہ ڈالیں۔"]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "crop_en": "Maize (Corn)", "crop_ur": "مکئی",
+    "disease_en": "Maize Northern Leaf Blight", "disease_ur": "مکئی کا ناردرن لیف بلائٹ (پتوں کا جھلساؤ)",
+    "category": "Fungal", "severity": "High",
+    "summary_en": "Long cigar-shaped grey-green lesions on leaves caused by Exserohilum turcicum.",
+    "summary_ur": "مکئی کے پتوں پر سگار جیسے لمبے خاکستری سبز دھبے ہیں، یہ پتوں کا جھلساؤ ہے۔",
+    "treatment_en": ["Spray Azoxystrobin, Propiconazole or Mancozeb at first symptoms.", "Repeat after 10–14 days in wet weather.", "Remove infected leaves from small plots."],
+    "treatment_ur": ["پہلی علامت پر ایزوکسی اسٹروبن، پروپیکونازول یا منکوزیب کا اسپرے کریں۔", "بارش کے موسم میں دس سے چودہ دن بعد دہرائیں۔", "چھوٹے کھیت میں متاثرہ پتے توڑ دیں۔"],
+    "prevention_en": ["Crop rotation for at least one season.", "Plough under crop residue.", "Use resistant hybrids."],
+    "prevention_ur": ["کم از کم ایک موسم فصلوں کا ہیر پھیر کریں۔", "فصل کی باقیات ہل چلا کر دبا دیں۔", "مزاحم اقسام کاشت کریں۔"]
+  },
+  "Corn_(maize)___healthy": {
+    "crop_en": "Maize (Corn)", "crop_ur": "مکئی",
+    "disease_en": "Healthy Maize Leaf", "disease_ur": "مکئی کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The maize leaf looks healthy.",
+    "summary_ur": "مبارک ہو، آپ کی مکئی کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Continue balanced NPK fertiliser.", "Irrigate at critical stages."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "متوازن کھاد جاری رکھیں۔", "اہم مراحل پر آبپاشی کریں۔"],
+    "prevention_en": ["Crop rotation.", "Weed control.", "Weekly field scouting."],
+    "prevention_ur": ["فصلوں کا ہیر پھیر کریں۔", "جڑی بوٹیاں تلف کریں۔", "ہر ہفتے کھیت کا معائنہ کریں۔"]
+  },
+  "Grape___Black_rot": {
+    "crop_en": "Grape", "crop_ur": "انگور",
+    "disease_en": "Grape Black Rot", "disease_ur": "انگور کا بلیک راٹ (سیاہ گلن)",
+    "category": "Fungal", "severity": "High",
+    "summary_en": "Brown circular leaf spots with dark borders; berries shrivel into black mummies.",
+    "summary_ur": "انگور کے پتوں پر گہرے کنارے والے بھورے دھبے ہیں اور دانے سیاہ ہو کر سوکھ جاتے ہیں۔",
+    "treatment_en": ["Spray Mancozeb or Myclobutanil from early shoot growth until berries colour.", "Remove and destroy mummified berries and infected leaves.", "Repeat sprays every 10–14 days in rainy periods."],
+    "treatment_ur": ["کونپلیں نکلنے سے دانے رنگ پکڑنے تک منکوزیب یا مائیکلوبیوٹانل کا اسپرے کریں۔", "سوکھے سیاہ دانے اور متاثرہ پتے تلف کریں۔", "بارش کے دنوں میں دس سے چودہ دن بعد اسپرے دہرائیں۔"],
+    "prevention_en": ["Prune for an open canopy.", "Clean vineyard of mummies in winter.", "Control weeds under vines."],
+    "prevention_ur": ["بیل کو کھلا رکھنے کے لیے کانٹ چھانٹ کریں۔", "سردیوں میں سوکھے دانے صاف کریں۔", "بیلوں کے نیچے جڑی بوٹیاں تلف کریں۔"]
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "crop_en": "Grape", "crop_ur": "انگور",
+    "disease_en": "Grape Esca (Black Measles)", "disease_ur": "انگور کا ایسکا (بلیک میزلز)",
+    "category": "Fungal", "severity": "High",
+    "summary_en": "Tiger-stripe yellowing between leaf veins and dark spotting on berries; a wood-infecting trunk disease.",
+    "summary_ur": "انگور کے پتوں پر رگوں کے درمیان شیر کی دھاریوں جیسا پیلا پن ہے، یہ تنے کی لکڑی کی بیماری ہے۔",
+    "treatment_en": ["There is no chemical cure; cut out infected wood well below symptoms.", "Seal pruning wounds with a wound protectant.", "Remove severely affected vines."],
+    "treatment_ur": ["اس کا کیمیائی علاج نہیں ہے، متاثرہ لکڑی کو علامات سے کافی نیچے سے کاٹ دیں۔", "کٹائی کے زخموں پر حفاظتی پیسٹ لگائیں۔", "شدید متاثرہ بیلیں اکھاڑ دیں۔"],
+    "prevention_en": ["Prune in dry weather.", "Disinfect pruning tools.", "Avoid large pruning wounds."],
+    "prevention_ur": ["خشک موسم میں کانٹ چھانٹ کریں۔", "کٹائی کے اوزار جراثیم سے پاک کریں۔", "بڑے زخم لگانے سے گریز کریں۔"]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "crop_en": "Grape", "crop_ur": "انگور",
+    "disease_en": "Grape Leaf Blight (Isariopsis Leaf Spot)", "disease_ur": "انگور کے پتوں کا جھلساؤ",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Irregular dark brown spots that merge and cause leaves to dry and fall early.",
+    "summary_ur": "انگور کے پتوں پر گہرے بھورے بے ترتیب دھبے ہیں جو مل کر پتوں کو سکھا دیتے ہیں۔",
+    "treatment_en": ["Spray Mancozeb or Copper Oxychloride (2.5–3 g per litre).", "Remove and burn infected leaves.", "Repeat after 10–15 days if needed."],
+    "treatment_ur": ["منکوزیب یا کاپر آکسی کلورائیڈ ڈھائی سے تین گرام فی لیٹر کا اسپرے کریں۔", "متاثرہ پتے توڑ کر جلا دیں۔", "ضرورت ہو تو دس سے پندرہ دن بعد دہرائیں۔"],
+    "prevention_en": ["Keep canopy open.", "Avoid wetting leaves.", "Remove leaf litter."],
+    "prevention_ur": ["بیل کو کھلا رکھیں۔", "پتوں کو گیلا نہ کریں۔", "گرے پتے صاف کریں۔"]
+  },
+  "Grape___healthy": {
+    "crop_en": "Grape", "crop_ur": "انگور",
+    "disease_en": "Healthy Grape Leaf", "disease_ur": "انگور کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The grape leaf looks healthy.",
+    "summary_ur": "آپ کا انگور کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Maintain canopy management.", "Scout after rain."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "بیل کی تراش خراش جاری رکھیں۔", "بارش کے بعد معائنہ کریں۔"],
+    "prevention_en": ["Prune regularly.", "Drip irrigation.", "Clean vineyard floor."],
+    "prevention_ur": ["باقاعدہ کانٹ چھانٹ کریں۔", "قطرہ قطرہ آبپاشی کریں۔", "باغ کی زمین صاف رکھیں۔"]
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "crop_en": "Citrus (Orange/Kinnow)", "crop_ur": "ترشاوہ پھل (کینو / مالٹا)",
+    "disease_en": "Citrus Greening (HLB)", "disease_ur": "سٹرس گریننگ (ہوانگ لونگ بنگ)",
+    "category": "Bacterial", "severity": "Critical",
+    "summary_en": "Blotchy, asymmetric yellow mottling of leaves; spread by the Asian citrus psyllid. There is no cure.",
+    "summary_ur": "کینو یا مالٹے کے پتوں پر بے ترتیب پیلے دھبے ہیں۔ یہ سٹرس سیلا کیڑے سے پھیلنے والی خطرناک بیماری ہے جس کا کوئی علاج نہیں۔",
+    "treatment_en": ["Remove and destroy confirmed infected trees to protect the orchard.", "Control Asian citrus psyllid with Imidacloprid or Thiamethoxam.", "Apply micronutrient (zinc, manganese) foliar sprays to support tree health."],
+    "treatment_ur": ["باغ کو بچانے کے لیے تصدیق شدہ متاثرہ درخت اکھاڑ کر تلف کریں۔", "سٹرس سیلا کیڑے کے لیے امیڈا کلوپرڈ یا تھایامیتھوکسام کا اسپرے کریں۔", "زنک اور مینگنیز کے اسپرے سے درخت کی طاقت بڑھائیں۔"],
+    "prevention_en": ["Buy certified disease-free nursery plants.", "Monitor for psyllids every 2 weeks.", "Report suspected cases to the Agriculture Department."],
+    "prevention_ur": ["صرف تصدیق شدہ بیماری سے پاک نرسری کے پودے خریدیں۔", "ہر دو ہفتے بعد سیلا کیڑے کی نگرانی کریں۔", "مشکوک درخت کی اطلاع محکمہ زراعت کو دیں۔"]
+  },
+  "Peach___Bacterial_spot": {
+    "crop_en": "Peach", "crop_ur": "آڑو",
+    "disease_en": "Peach Bacterial Spot", "disease_ur": "آڑو کے بیکٹیریائی دھبے",
+    "category": "Bacterial", "severity": "Medium",
+    "summary_en": "Small angular purple-brown spots that drop out leaving 'shot holes' in leaves.",
+    "summary_ur": "آڑو کے پتوں پر چھوٹے جامنی بھورے دھبے ہیں جو بعد میں سوراخ بن جاتے ہیں، یہ بیکٹیریا کی بیماری ہے۔",
+    "treatment_en": ["Spray Copper Oxychloride at leaf fall and before bud break.", "Oxytetracycline sprays can be used during the season.", "Prune out heavily infected twigs."],
+    "treatment_ur": ["پتے جھڑنے پر اور کلیاں کھلنے سے پہلے کاپر آکسی کلورائیڈ کا اسپرے کریں۔", "موسم کے دوران آکسی ٹیٹرا سائیکلین کا اسپرے کیا جا سکتا ہے۔", "زیادہ متاثرہ شاخیں کاٹ دیں۔"],
+    "prevention_en": ["Plant resistant varieties.", "Avoid excess nitrogen.", "Use windbreaks to reduce leaf injury."],
+    "prevention_ur": ["مزاحم اقسام لگائیں۔", "زیادہ نائٹروجن نہ ڈالیں۔", "ہوا کے تیز جھونکوں سے بچاؤ کے لیے باڑ لگائیں۔"]
+  },
+  "Peach___healthy": {
+    "crop_en": "Peach", "crop_ur": "آڑو",
+    "disease_en": "Healthy Peach Leaf", "disease_ur": "آڑو کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The peach leaf looks healthy.",
+    "summary_ur": "آپ کا آڑو کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Regular care.", "Dormant-season copper spray as routine protection."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "باقاعدہ دیکھ بھال کریں۔", "سردیوں میں حفاظتی کاپر اسپرے کریں۔"],
+    "prevention_en": ["Prune for airflow.", "Balanced fertiliser.", "Scout in spring."],
+    "prevention_ur": ["کانٹ چھانٹ کریں۔", "متوازن کھاد ڈالیں۔", "بہار میں معائنہ کریں۔"]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "crop_en": "Bell Pepper (Capsicum)", "crop_ur": "شملہ مرچ",
+    "disease_en": "Pepper Bacterial Spot", "disease_ur": "شملہ مرچ کے بیکٹیریائی دھبے",
+    "category": "Bacterial", "severity": "High",
+    "summary_en": "Small water-soaked spots that turn brown with yellow halos, caused by Xanthomonas bacteria.",
+    "summary_ur": "شملہ مرچ کے پتوں پر پانی جیسے دھبے ہیں جو بھورے ہو کر پیلے ہالے بنا لیتے ہیں، یہ بیکٹیریا کی بیماری ہے۔",
+    "treatment_en": ["Spray Copper Oxychloride + Mancozeb (2.5 g + 2 g per litre) every 7 days.", "Remove and destroy badly infected plants.", "Do not work in the field when leaves are wet."],
+    "treatment_ur": ["کاپر آکسی کلورائیڈ اور منکوزیب ملا کر ہر سات دن بعد اسپرے کریں۔", "شدید متاثرہ پودے اکھاڑ کر تلف کریں۔", "پتے گیلے ہوں تو کھیت میں کام نہ کریں۔"],
+    "prevention_en": ["Use certified disease-free seed.", "Avoid overhead irrigation.", "Rotate with non-solanaceous crops for 2 years."],
+    "prevention_ur": ["تصدیق شدہ بیماری سے پاک بیج استعمال کریں۔", "اوپر سے پانی نہ چھڑکیں۔", "دو سال تک مرچ اور ٹماٹر کے علاوہ دوسری فصل لگائیں۔"]
+  },
+  "Pepper,_bell___healthy": {
+    "crop_en": "Bell Pepper (Capsicum)", "crop_ur": "شملہ مرچ",
+    "disease_en": "Healthy Pepper Leaf", "disease_ur": "شملہ مرچ کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The pepper leaf looks healthy.",
+    "summary_ur": "مبارک ہو، آپ کی شملہ مرچ کا پتا صحت مند ہے۔",
+    "treatment_en": ["No treatment needed.", "Regular irrigation and fertiliser.", "Scout weekly."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "باقاعدہ پانی اور کھاد دیں۔", "ہر ہفتے معائنہ کریں۔"],
+    "prevention_en": ["Drip irrigation.", "Weed control.", "Crop rotation."],
+    "prevention_ur": ["قطرہ قطرہ آبپاشی کریں۔", "جڑی بوٹیاں تلف کریں۔", "فصلوں کا ہیر پھیر کریں۔"]
   },
   "Potato___Early_blight": {
-    "disease_name_en": "Potato Early Blight",
-    "disease_name_ur": "آلو کی ارلی بلائٹ (Early Blight)",
-    "severity": "Medium",
-    "badge_color": "#FFA500",
-    "remedy_text_ur": "آلو کے پتوں پر ارلی بلائٹ کے دھبے موجود ہیں۔ متاثرہ پتوں کی چھٹائی کریں اور مناسب فنگسائڈ کا بروقت اسپرے کریں۔"
+    "crop_en": "Potato", "crop_ur": "آلو",
+    "disease_en": "Potato Early Blight", "disease_ur": "آلو کا اگیتا جھلساؤ (ارلی بلائٹ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Brown spots with concentric 'target' rings on older leaves, caused by Alternaria solani.",
+    "summary_ur": "آلو کے پرانے پتوں پر دائروں والے بھورے دھبے ہیں، یہ اگیتا جھلساؤ کی بیماری ہے۔",
+    "treatment_en": ["Spray Mancozeb (2.5 g per litre) or Chlorothalonil every 7–10 days.", "For heavy attack use Azoxystrobin or Difenoconazole.", "Remove infected lower leaves."],
+    "treatment_ur": ["منکوزیب ڈھائی گرام فی لیٹر یا کلوروتھیلونل کا ہر سات سے دس دن بعد اسپرے کریں۔", "زیادہ حملے کی صورت میں ایزوکسی اسٹروبن یا ڈائفینوکونازول استعمال کریں۔", "نیچے کے متاثرہ پتے توڑ دیں۔"],
+    "prevention_en": ["Rotate potato with cereals for 2–3 years.", "Apply balanced nitrogen and potash.", "Use certified seed tubers."],
+    "prevention_ur": ["دو تین سال تک آلو کے بعد گندم یا مکئی کاشت کریں۔", "نائٹروجن اور پوٹاش متوازن مقدار میں دیں۔", "تصدیق شدہ بیج استعمال کریں۔"]
   },
-  "Corn_(maize)___Common_rust": {
-    "disease_name_en": "Corn Common Rust",
-    "disease_name_ur": "مکئی کا رسٹ (Common Rust)",
-    "severity": "Medium",
-    "badge_color": "#FFA500",
-    "remedy_text_ur": "مکئی کی فصل میں رسٹ (زنگ) کی بیماری پائی گئی ہے۔ فصل میں ہوا کی آمدورفت بہتر بنائیں اور فنگس کش ادویات کا اسپرے کریں۔"
+  "Potato___Late_blight": {
+    "crop_en": "Potato", "crop_ur": "آلو",
+    "disease_en": "Potato Late Blight", "disease_ur": "آلو کا پچھیتا جھلساؤ (لیٹ بلائٹ)",
+    "category": "Fungal", "severity": "Critical",
+    "summary_en": "Dark water-soaked patches with white mould underneath; spreads very fast in cool, humid weather (Phytophthora infestans).",
+    "summary_ur": "آلو کے پتوں پر گہرے پانی جیسے دھبے ہیں، یہ پچھیتا جھلساؤ ہے جو ٹھنڈے مرطوب موسم میں بہت تیزی سے پھیلتا ہے۔ فوری اسپرے کریں۔",
+    "treatment_en": ["Within 2 days spray Metalaxyl + Mancozeb (2.5 g per litre) or Cymoxanil + Mancozeb.", "Repeat every 7 days while weather stays cool and humid.", "Destroy infected plants; do not leave them in the field."],
+    "treatment_ur": ["دو دن کے اندر میٹالیکسل اور منکوزیب ڈھائی گرام فی لیٹر یا سائموکسانل اور منکوزیب کا اسپرے کریں۔", "جب تک موسم ٹھنڈا اور مرطوب رہے، ہر سات دن بعد اسپرے کریں۔", "متاثرہ پودے کھیت سے نکال کر تلف کریں۔"],
+    "prevention_en": ["Plant certified disease-free seed potatoes.", "Avoid excess irrigation and standing water.", "Earth-up rows to protect tubers."],
+    "prevention_ur": ["تصدیق شدہ بیماری سے پاک بیج لگائیں۔", "زیادہ پانی اور کھڑے پانی سے بچیں۔", "آلو کو بچانے کے لیے مٹی چڑھائیں۔"]
   },
-  "Healthy": {
-    "disease_name_en": "Healthy",
-    "disease_name_ur": "صحت مند (Healthy)",
-    "severity": "None",
-    "badge_color": "#28A745",
-    "remedy_text_ur": "ماشاءاللہ آپ کی فصل بالکل صحت مند ہے۔ باقاعدگی سے دیکھ بھال جاری رکھیں اور بروقت پانی و کھاد فراہم کریں۔"
+  "Potato___healthy": {
+    "crop_en": "Potato", "crop_ur": "آلو",
+    "disease_en": "Healthy Potato Leaf", "disease_ur": "آلو کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The potato leaf looks healthy.",
+    "summary_ur": "مبارک ہو، آپ کے آلو کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Continue balanced irrigation.", "Watch closely in foggy weather (blight risk)."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "متوازن آبپاشی جاری رکھیں۔", "دھند کے موسم میں جھلساؤ کے خطرے کی وجہ سے نگرانی بڑھا دیں۔"],
+    "prevention_en": ["Preventive Mancozeb spray in foggy weather.", "Crop rotation.", "Certified seed."],
+    "prevention_ur": ["دھند کے موسم میں حفاظتی منکوزیب اسپرے کریں۔", "فصلوں کا ہیر پھیر کریں۔", "تصدیق شدہ بیج استعمال کریں۔"]
+  },
+  "Raspberry___healthy": {
+    "crop_en": "Raspberry", "crop_ur": "رس بھری",
+    "disease_en": "Healthy Raspberry Leaf", "disease_ur": "رس بھری کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The raspberry leaf looks healthy.",
+    "summary_ur": "آپ کا رس بھری کا پتا صحت مند ہے۔",
+    "treatment_en": ["No treatment needed.", "Remove old fruiting canes after harvest.", "Scout weekly."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "پھل کے بعد پرانی شاخیں کاٹ دیں۔", "ہر ہفتے معائنہ کریں۔"],
+    "prevention_en": ["Good drainage.", "Airflow between rows.", "Clean tools."],
+    "prevention_ur": ["پانی کا اچھا نکاس رکھیں۔", "قطاروں میں فاصلہ رکھیں۔", "اوزار صاف رکھیں۔"]
+  },
+  "Soybean___healthy": {
+    "crop_en": "Soybean", "crop_ur": "سویابین",
+    "disease_en": "Healthy Soybean Leaf", "disease_ur": "سویابین کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The soybean leaf looks healthy.",
+    "summary_ur": "آپ کا سویابین کا پتا صحت مند ہے۔",
+    "treatment_en": ["No treatment needed.", "Maintain weed control.", "Scout weekly."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "جڑی بوٹیاں تلف کرتے رہیں۔", "ہر ہفتے معائنہ کریں۔"],
+    "prevention_en": ["Crop rotation.", "Certified seed.", "Proper spacing."],
+    "prevention_ur": ["فصلوں کا ہیر پھیر کریں۔", "تصدیق شدہ بیج لگائیں۔", "مناسب فاصلہ رکھیں۔"]
+  },
+  "Squash___Powdery_mildew": {
+    "crop_en": "Squash / Pumpkin", "crop_ur": "کدو / ٹینڈا",
+    "disease_en": "Squash Powdery Mildew", "disease_ur": "کدو کی سفوفی پھپھوندی (پاؤڈری ملڈیو)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "White talcum-like powder on upper leaf surfaces that weakens the plant and reduces yield.",
+    "summary_ur": "کدو کے پتوں پر سفید پاؤڈر جیسی پھپھوندی ہے جو پودے کو کمزور اور پیداوار کم کرتی ہے۔",
+    "treatment_en": ["Spray wettable Sulphur (2–3 g per litre) or Hexaconazole.", "Organic option: neem oil 5 ml + mild soap per litre.", "Remove the worst affected leaves."],
+    "treatment_ur": ["گندھک دو سے تین گرام فی لیٹر یا ہیکسا کونازول کا اسپرے کریں۔", "نامیاتی علاج کے لیے پانچ ملی لیٹر نیم کا تیل اور تھوڑا صابن فی لیٹر ملا کر اسپرے کریں۔", "سب سے زیادہ متاثرہ پتے توڑ دیں۔"],
+    "prevention_en": ["Wide plant spacing for airflow.", "Water at the base in the morning.", "Grow tolerant varieties."],
+    "prevention_ur": ["ہوا کے لیے پودوں میں زیادہ فاصلہ رکھیں۔", "صبح کے وقت جڑوں میں پانی دیں۔", "برداشت رکھنے والی اقسام لگائیں۔"]
+  },
+  "Strawberry___Leaf_scorch": {
+    "crop_en": "Strawberry", "crop_ur": "اسٹرابیری",
+    "disease_en": "Strawberry Leaf Scorch", "disease_ur": "اسٹرابیری کے پتوں کا جھلساؤ",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Many small dark-purple spots that merge, making leaves look burnt (Diplocarpon earlianum).",
+    "summary_ur": "اسٹرابیری کے پتوں پر بہت سے گہرے جامنی دھبے ہیں جو مل کر پتے کو جلا ہوا بنا دیتے ہیں۔",
+    "treatment_en": ["Spray Captan or a copper fungicide at 10-day intervals.", "Remove and destroy infected leaves.", "Renovate beds after harvest."],
+    "treatment_ur": ["کیپٹان یا کاپر فنگسائیڈ کا دس دن کے وقفے سے اسپرے کریں۔", "متاثرہ پتے توڑ کر تلف کریں۔", "پھل کے بعد کیاریوں کی صفائی کریں۔"],
+    "prevention_en": ["Drip irrigation instead of sprinklers.", "Replace plants every 3 years.", "Good spacing."],
+    "prevention_ur": ["فوارے کی بجائے قطرہ قطرہ آبپاشی کریں۔", "ہر تین سال بعد پودے بدلیں۔", "مناسب فاصلہ رکھیں۔"]
+  },
+  "Strawberry___healthy": {
+    "crop_en": "Strawberry", "crop_ur": "اسٹرابیری",
+    "disease_en": "Healthy Strawberry Leaf", "disease_ur": "اسٹرابیری کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The strawberry leaf looks healthy.",
+    "summary_ur": "آپ کا اسٹرابیری کا پتا صحت مند ہے۔",
+    "treatment_en": ["No treatment needed.", "Mulch to keep fruit clean.", "Scout weekly."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "پھل صاف رکھنے کے لیے ملچ بچھائیں۔", "ہر ہفتے معائنہ کریں۔"],
+    "prevention_en": ["Drip irrigation.", "Remove old leaves.", "Certified plants."],
+    "prevention_ur": ["قطرہ قطرہ آبپاشی کریں۔", "پرانے پتے ہٹائیں۔", "تصدیق شدہ پودے لگائیں۔"]
+  },
+  "Tomato___Bacterial_spot": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Bacterial Spot", "disease_ur": "ٹماٹر کے بیکٹیریائی دھبے",
+    "category": "Bacterial", "severity": "High",
+    "summary_en": "Small dark greasy spots on leaves and raised scabby spots on fruit, caused by Xanthomonas bacteria.",
+    "summary_ur": "ٹماٹر کے پتوں پر چھوٹے گہرے چکنے دھبے ہیں، یہ بیکٹیریا کی بیماری ہے۔",
+    "treatment_en": ["Spray Copper Oxychloride + Mancozeb every 7 days.", "Remove and destroy infected leaves and plants.", "Avoid handling plants when wet."],
+    "treatment_ur": ["کاپر آکسی کلورائیڈ اور منکوزیب ملا کر ہر سات دن بعد اسپرے کریں۔", "متاثرہ پتے اور پودے تلف کریں۔", "گیلے پودوں کو ہاتھ نہ لگائیں۔"],
+    "prevention_en": ["Use disease-free seed and transplants.", "Avoid sprinkler irrigation.", "Rotate crops for 2–3 years."],
+    "prevention_ur": ["بیماری سے پاک بیج اور پنیری استعمال کریں۔", "فوارے سے آبپاشی نہ کریں۔", "دو تین سال فصلوں کا ہیر پھیر کریں۔"]
+  },
+  "Tomato___Early_blight": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Early Blight", "disease_ur": "ٹماٹر کا اگیتا جھلساؤ (ارلی بلائٹ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Dark brown spots with concentric rings and yellow halo on lower leaves (Alternaria solani).",
+    "summary_ur": "ٹماٹر کے نچلے پتوں پر دائروں والے بھورے دھبے ہیں، یہ اگیتا جھلساؤ ہے۔",
+    "treatment_en": ["Remove affected lower leaves and destroy them.", "Spray Mancozeb (2.5 g per litre) or Chlorothalonil every 7–10 days.", "Use Azoxystrobin or Difenoconazole for severe attack."],
+    "treatment_ur": ["نیچے کے متاثرہ پتے توڑ کر تلف کریں۔", "منکوزیب ڈھائی گرام فی لیٹر یا کلوروتھیلونل کا ہر سات سے دس دن بعد اسپرے کریں۔", "شدید حملے میں ایزوکسی اسٹروبن یا ڈائفینوکونازول استعمال کریں۔"],
+    "prevention_en": ["Mulch soil to stop spores splashing up.", "Stake plants and keep leaves off the ground.", "Rotate crops."],
+    "prevention_ur": ["مٹی پر ملچ بچھائیں تاکہ بیماری کے ذرات پتوں تک نہ پہنچیں۔", "پودوں کو سہارا دیں اور پتے زمین سے دور رکھیں۔", "فصلوں کا ہیر پھیر کریں۔"]
+  },
+  "Tomato___Late_blight": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Late Blight", "disease_ur": "ٹماٹر کا پچھیتا جھلساؤ (لیٹ بلائٹ)",
+    "category": "Fungal", "severity": "Critical",
+    "summary_en": "Large dark greasy patches on leaves and stems; can destroy the crop within days in cool, wet weather.",
+    "summary_ur": "ٹماٹر کے پتوں پر بڑے گہرے دھبے ہیں، یہ پچھیتا جھلساؤ ہے جو ٹھنڈے گیلے موسم میں چند دنوں میں پوری فصل تباہ کر سکتا ہے۔",
+    "treatment_en": ["Within 2 days spray Metalaxyl + Mancozeb or Cymoxanil + Mancozeb (2.5 g per litre).", "Repeat every 7 days in humid weather.", "Remove and destroy infected plants immediately."],
+    "treatment_ur": ["دو دن کے اندر میٹالیکسل اور منکوزیب یا سائموکسانل اور منکوزیب ڈھائی گرام فی لیٹر کا اسپرے کریں۔", "مرطوب موسم میں ہر سات دن بعد اسپرے کریں۔", "متاثرہ پودے فوراً نکال کر تلف کریں۔"],
+    "prevention_en": ["Avoid standing water and overhead irrigation.", "Keep good spacing between plants.", "Do not plant tomato next to potato."],
+    "prevention_ur": ["کھڑے پانی اور اوپر سے پانی دینے سے بچیں۔", "پودوں میں مناسب فاصلہ رکھیں۔", "ٹماٹر کو آلو کے کھیت کے ساتھ نہ لگائیں۔"]
+  },
+  "Tomato___Leaf_Mold": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Leaf Mould", "disease_ur": "ٹماٹر کے پتوں کی پھپھوندی (لیف مولڈ)",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Pale yellow patches on top of leaves with olive-green velvety mould underneath; common in tunnels.",
+    "summary_ur": "ٹماٹر کے پتوں کے اوپر پیلے دھبے اور نیچے زیتونی رنگ کی پھپھوندی ہے، یہ ٹنل میں عام ہے۔",
+    "treatment_en": ["Increase ventilation and reduce humidity in tunnels.", "Spray Chlorothalonil or Copper Oxychloride.", "Remove infected leaves."],
+    "treatment_ur": ["ٹنل میں ہوا کا گزر بڑھائیں اور نمی کم کریں۔", "کلوروتھیلونل یا کاپر آکسی کلورائیڈ کا اسپرے کریں۔", "متاثرہ پتے توڑ دیں۔"],
+    "prevention_en": ["Keep humidity below 85%.", "Wider plant spacing.", "Resistant varieties."],
+    "prevention_ur": ["نمی پچاسی فیصد سے کم رکھیں۔", "پودوں میں زیادہ فاصلہ رکھیں۔", "مزاحم اقسام لگائیں۔"]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Septoria Leaf Spot", "disease_ur": "ٹماٹر کا سیپٹوریا لیف اسپاٹ",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Many small round spots with grey centres and dark borders on lower leaves.",
+    "summary_ur": "ٹماٹر کے نچلے پتوں پر خاکستری مرکز اور گہرے کنارے والے بہت سے چھوٹے گول دھبے ہیں۔",
+    "treatment_en": ["Remove infected lower leaves.", "Spray Chlorothalonil or Mancozeb every 7–10 days.", "Copper fungicide is an organic-approved option."],
+    "treatment_ur": ["نیچے کے متاثرہ پتے توڑ دیں۔", "کلوروتھیلونل یا منکوزیب کا ہر سات سے دس دن بعد اسپرے کریں۔", "کاپر فنگسائیڈ بھی استعمال کی جا سکتی ہے۔"],
+    "prevention_en": ["Mulch and avoid splashing water.", "Remove crop debris after harvest.", "Rotate crops."],
+    "prevention_ur": ["ملچ بچھائیں اور پانی کے چھینٹوں سے بچیں۔", "برداشت کے بعد باقیات صاف کریں۔", "فصلوں کا ہیر پھیر کریں۔"]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Two-spotted Spider Mite", "disease_ur": "ٹماٹر پر لال مکڑی (سپائیڈر مائٹ)",
+    "category": "Pest", "severity": "Medium",
+    "summary_en": "Tiny mites suck sap, causing yellow stippling, bronzing and fine webbing under leaves; worse in hot dry weather.",
+    "summary_ur": "ٹماٹر کے پتوں پر لال مکڑی کا حملہ ہے جس سے پتوں پر پیلے نقطے اور جالا بنتا ہے، یہ گرم خشک موسم میں بڑھتی ہے۔",
+    "treatment_en": ["Spray Abamectin or Spiromesifen on the underside of leaves.", "Organic option: neem oil 5 ml per litre or a strong water spray.", "Repeat after 5–7 days."],
+    "treatment_ur": ["پتوں کی نچلی سطح پر ابامیکٹن یا اسپائرومیسیفن کا اسپرے کریں۔", "نامیاتی طریقہ: پانچ ملی لیٹر نیم کا تیل فی لیٹر یا پانی کی تیز دھار۔", "پانچ سے سات دن بعد دہرائیں۔"],
+    "prevention_en": ["Avoid drought stress; irrigate regularly.", "Control dust on field edges.", "Remove heavily infested leaves."],
+    "prevention_ur": ["پودوں کو پیاسا نہ رکھیں، باقاعدہ پانی دیں۔", "کھیت کے کناروں پر گرد کم کریں۔", "زیادہ متاثرہ پتے توڑ دیں۔"]
+  },
+  "Tomato___Target_Spot": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Target Spot", "disease_ur": "ٹماٹر کا ٹارگٹ اسپاٹ",
+    "category": "Fungal", "severity": "Medium",
+    "summary_en": "Brown lesions with light centres and rings on leaves and fruit (Corynespora cassiicola).",
+    "summary_ur": "ٹماٹر کے پتوں پر ہلکے مرکز اور دائروں والے بھورے دھبے ہیں، یہ فنگس کی بیماری ہے۔",
+    "treatment_en": ["Spray Chlorothalonil or Azoxystrobin every 7–14 days.", "Remove lower infected leaves.", "Improve air circulation."],
+    "treatment_ur": ["کلوروتھیلونل یا ایزوکسی اسٹروبن کا سات سے چودہ دن بعد اسپرے کریں۔", "نیچے کے متاثرہ پتے توڑ دیں۔", "ہوا کا گزر بہتر بنائیں۔"],
+    "prevention_en": ["Crop rotation.", "Avoid overhead irrigation.", "Remove plant debris."],
+    "prevention_ur": ["فصلوں کا ہیر پھیر کریں۔", "اوپر سے پانی نہ دیں۔", "پودوں کی باقیات صاف کریں۔"]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Yellow Leaf Curl Virus", "disease_ur": "ٹماٹر کا پتا مروڑ وائرس (ییلو لیف کرل)",
+    "category": "Viral", "severity": "Critical",
+    "summary_en": "Leaves curl upward, turn yellow and plants are stunted. Spread by whitefly. There is no cure for the virus.",
+    "summary_ur": "ٹماٹر کے پتے اوپر کو مڑ کر پیلے ہو گئے ہیں، یہ سفید مکھی سے پھیلنے والا وائرس ہے جس کا کوئی علاج نہیں۔ سفید مکھی کو فوراً کنٹرول کریں۔",
+    "treatment_en": ["Uproot and destroy infected plants to stop spread.", "Control whitefly with Imidacloprid, Acetamiprid or Pyriproxyfen.", "Install yellow sticky traps (10–15 per acre)."],
+    "treatment_ur": ["بیماری روکنے کے لیے متاثرہ پودے اکھاڑ کر تلف کریں۔", "سفید مکھی کے لیے امیڈا کلوپرڈ، ایسیٹامی پرڈ یا پائری پروکسی فین کا اسپرے کریں۔", "فی ایکڑ دس سے پندرہ پیلے چپکنے والے کارڈ لگائیں۔"],
+    "prevention_en": ["Raise nursery under insect-proof net.", "Grow TYLCV-resistant varieties.", "Remove weeds that host whitefly."],
+    "prevention_ur": ["پنیری کیڑوں سے بچاؤ والی جالی کے نیچے تیار کریں۔", "وائرس کے خلاف مزاحم اقسام لگائیں۔", "سفید مکھی کو پناہ دینے والی جڑی بوٹیاں تلف کریں۔"]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Tomato Mosaic Virus", "disease_ur": "ٹماٹر کا موزیک وائرس",
+    "category": "Viral", "severity": "High",
+    "summary_en": "Light and dark green mosaic pattern and distorted leaves. The virus spreads by touch, tools and seed. No cure.",
+    "summary_ur": "ٹماٹر کے پتوں پر ہلکے اور گہرے سبز رنگ کا موزیک ہے، یہ وائرس ہاتھوں اور اوزاروں سے پھیلتا ہے اور اس کا علاج نہیں۔",
+    "treatment_en": ["Remove and destroy infected plants.", "Disinfect tools and wash hands with soap after handling plants.", "Do not smoke or use tobacco near plants."],
+    "treatment_ur": ["متاثرہ پودے اکھاڑ کر تلف کریں۔", "پودوں کو چھونے کے بعد اوزار اور ہاتھ صابن سے دھوئیں۔", "پودوں کے قریب تمباکو استعمال نہ کریں۔"],
+    "prevention_en": ["Use certified virus-free seed.", "Plant resistant varieties.", "Control weeds around the field."],
+    "prevention_ur": ["تصدیق شدہ وائرس سے پاک بیج استعمال کریں۔", "مزاحم اقسام لگائیں۔", "کھیت کے گرد جڑی بوٹیاں تلف کریں۔"]
+  },
+  "Tomato___healthy": {
+    "crop_en": "Tomato", "crop_ur": "ٹماٹر",
+    "disease_en": "Healthy Tomato Leaf", "disease_ur": "ٹماٹر کا صحت مند پتا",
+    "category": "Healthy", "severity": "None",
+    "summary_en": "No disease detected. The tomato leaf looks healthy.",
+    "summary_ur": "مبارک ہو، آپ کے ٹماٹر کا پتا صحت مند ہے۔ کوئی بیماری نظر نہیں آئی۔",
+    "treatment_en": ["No treatment needed.", "Continue regular watering at the base.", "Watch for whitefly and blight during humid weather."],
+    "treatment_ur": ["کسی علاج کی ضرورت نہیں۔", "جڑوں میں باقاعدہ پانی دیتے رہیں۔", "مرطوب موسم میں سفید مکھی اور جھلساؤ پر نظر رکھیں۔"],
+    "prevention_en": ["Stake and prune plants.", "Mulch the soil.", "Rotate crops every season."],
+    "prevention_ur": ["پودوں کو سہارا دیں اور شاخ تراشی کریں۔", "مٹی پر ملچ بچھائیں۔", "ہر موسم فصلوں کا ہیر پھیر کریں۔"]
+  },
+  "Not_a_leaf": {
+    "crop_en": "Unknown", "crop_ur": "نامعلوم",
+    "disease_en": "Not a Plant Leaf", "disease_ur": "یہ پودے کا پتا نہیں ہے",
+    "category": "Rejected", "severity": "None",
+    "summary_en": "This image does not look like a crop leaf. Please take a clear, close-up photo of a single leaf.",
+    "summary_ur": "یہ تصویر فصل کے پتے کی نہیں لگتی۔ براہ کرم ایک پتے کی صاف اور قریب سے تصویر لیں۔",
+    "treatment_en": ["Hold one leaf flat in good daylight.", "Fill most of the photo with the leaf.", "Avoid blur, shadows and busy backgrounds."],
+    "treatment_ur": ["ایک پتے کو دن کی اچھی روشنی میں سیدھا رکھیں۔", "تصویر کا زیادہ حصہ پتے سے بھریں۔", "دھندلی تصویر، سائے اور بے ترتیب پس منظر سے بچیں۔"],
+    "prevention_en": [], "prevention_ur": []
   }
 }

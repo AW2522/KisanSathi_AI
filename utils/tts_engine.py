@@ -1,86 +1,76 @@
 """
-Asynchronous Urdu Text-to-Speech (TTS) Synthesis Module for KisanSathi AI using edge-tts.
+Neural text-to-speech for KisanSathi AI (Microsoft Edge neural voices via ``edge-tts``).
+
+Audio is cached by a hash of (voice, text), so the same advisory is synthesised once
+and replayed instantly afterwards. Synthesis needs an internet connection; on failure
+``synthesize`` returns ``None`` and the UI shows the advisory text only.
 """
 
-import os
+from __future__ import annotations
+
 import asyncio
+import hashlib
 import logging
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-VOICE = "ur-PK-UzmaNeural"
-OUTPUT_DIR = os.path.join("assets", "audio_outputs")
+VOICES = {
+    "ur": "ur-PK-UzmaNeural",    # Urdu (Pakistan), female
+    "en": "en-IN-NeerjaNeural",  # South-Asian English, female
+}
+AUDIO_DIR = Path(__file__).resolve().parent.parent / "assets" / "audio_outputs"   # runtime cache (git-ignored)
+VOICE_DIR = Path(__file__).resolve().parent.parent / "assets" / "voice"           # pre-generated, shipped
 
-async def generate_urdu_audio(text: str, filename: str = "remedy.mp3") -> str:
-    """
-    Asynchronously converts Urdu text into speech and saves an .mp3 file.
 
-    Args:
-        text (str): Urdu text to convert.
-        filename (str): Target mp3 filename.
+def voice_file_for(label: str, lang: str) -> Path:
+    """Location of the pre-generated advisory for a class label."""
+    safe = "".join(c if c.isalnum() else "_" for c in label).strip("_")
+    return VOICE_DIR / lang / f"{safe}.mp3"
 
-    Returns:
-        str: Relative path of the generated audio file.
-    """
+
+def advisory_audio(label: str, text: str, lang: str) -> Path | None:
+    """Pre-generated audio if available (offline), otherwise live synthesis."""
+    pre = voice_file_for(label, lang)
+    if pre.exists() and pre.stat().st_size > 0:
+        return pre
+    return synthesize(text, lang)
+
+
+async def _save(text: str, voice: str, path: Path, rate: str) -> None:
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+
+
+def _run(coro) -> None:
     try:
-        import edge_tts
-        # Ensure output directory exists
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-        filepath = os.path.join(OUTPUT_DIR, filename)
-
-        # Overwrite existing file safely if present
-        if os.path.exists(filepath):
-            try:
-                os.remove(filepath)
-            except Exception as e:
-                logger.warning(f"Could not remove existing file {filepath}: {e}")
-
-        # Synthesize audio using edge-tts
-        communicate = edge_tts.Communicate(text, VOICE)
-        await communicate.save(filepath)
-        logger.info(f"Audio remedy successfully saved to {filepath}")
-        return filepath
-
-    except Exception as e:
-        logger.error(f"Error generating Urdu TTS audio: {e}")
-        # Return fallback or raise gracefully
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-        filepath = os.path.join(OUTPUT_DIR, filename)
-        return filepath
-
-def get_urdu_audio_sync(text: str, filename: str = "remedy.mp3") -> str:
-    """
-    Synchronous wrapper for generate_urdu_audio to be invoked seamlessly by Streamlit.
-
-    Args:
-        text (str): Urdu text to convert.
-        filename (str): Target mp3 filename.
-
-    Returns:
-        str: Relative path of the generated audio file.
-    """
-    try:
-        return asyncio.run(generate_urdu_audio(text, filename))
-    except RuntimeError:
+        asyncio.run(coro)
+    except RuntimeError:  # an event loop is already running in this thread
         loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
         try:
-            return loop.run_until_complete(generate_urdu_audio(text, filename))
+            loop.run_until_complete(coro)
         finally:
             loop.close()
-    except Exception as e:
-        logger.error(f"Error in get_urdu_audio_sync: {e}")
-        return os.path.join(OUTPUT_DIR, filename)
 
-class TTSEngine:
-    """
-    Object-oriented wrapper for Urdu Text-to-Speech engine.
-    """
-    def __init__(self, voice: str = VOICE):
-        self.voice = voice
 
-    async def generate_audio(self, text: str, filename: str = "remedy.mp3") -> str:
-        return await generate_urdu_audio(text, filename)
-
-    def generate_audio_sync(self, text: str, filename: str = "remedy.mp3") -> str:
-        return get_urdu_audio_sync(text, filename)
+def synthesize(text: str, lang: str = "ur", rate: str = "-5%", timeout_s: float = 45.0) -> Path | None:
+    """Returns the path of an mp3 with ``text`` spoken in ``lang`` ('ur' or 'en'), or None on failure."""
+    if not text or not text.strip():
+        return None
+    voice = VOICES.get(lang, VOICES["ur"])
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha1(f"{voice}|{rate}|{text}".encode("utf-8")).hexdigest()[:16]
+    path = AUDIO_DIR / f"{lang}_{digest}.mp3"
+    if path.exists() and path.stat().st_size > 0:
+        return path
+    tmp = path.with_suffix(".part")
+    try:
+        _run(asyncio.wait_for(_save(text, voice, tmp, rate), timeout=timeout_s))
+        if tmp.exists() and tmp.stat().st_size > 0:
+            tmp.replace(path)
+            return path
+        logger.warning("TTS produced an empty file")
+    except Exception as exc:  # network errors, edge-tts service errors, timeouts
+        logger.warning("TTS synthesis failed: %s", exc)
+    tmp.unlink(missing_ok=True)
+    return None
