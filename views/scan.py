@@ -4,6 +4,7 @@ Every scan is saved to the signed-in user's history."""
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -66,6 +67,22 @@ def label_text(label: str) -> str:
     return info["disease_ur"] if UR else info["disease_en"]
 
 
+ZOOM_LEVELS = [100, 85, 75, 65]          # % of the photo kept around its centre
+
+
+def zoom_center(img, keep: float):
+    """Crop the centre of the photo so a small leaf fills more of the picture (the model learned from close-ups)."""
+    w, h = img.size
+    cw, ch = w * keep, h * keep
+    return img.crop((round((w - cw) / 2), round((h - ch) / 2), round((w + cw) / 2), round((h + ch) / 2)))
+
+
+def to_jpeg_bytes(img) -> bytes:
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95)
+    return buf.getvalue()
+
+
 # ---------------------------------------------------------------- header
 INSTRUCTIONS = {
     "en": "Step one: take a close photo of one leaf in daylight, so the leaf fills the picture. "
@@ -89,6 +106,7 @@ col_in, col_out = st.columns([1, 1.3], gap="large")
 
 # ---------------------------------------------------------------- 1. photo
 image_bytes, true_label = None, None
+zoom_available = False
 with col_in:
     with st.container(border=True):
         st.markdown(f"**{L('Your leaf photo', 'آپ کے پتے کی تصویر')}**")
@@ -132,7 +150,20 @@ with col_in:
 
         if image_bytes:
             try:
-                st.image(to_pil(image_bytes), width="stretch",
+                photo = to_pil(image_bytes)
+                zoom_available = not true_label          # sample photos are checked exactly as stored
+                zoom = st.select_slider(
+                    f"🔍 {L('Zoom in on the leaf', 'پتے پر زوم کریں')}", options=ZOOM_LEVELS, value=100,
+                    format_func=lambda z: L("Whole photo", "پوری تصویر") if z == 100 else f"{z}%",
+                    key="scan_zoom",
+                    help=L("If the leaf is small or has a lot of background around it, zoom in so the leaf fills the "
+                           "picture. The AI is more sure on close-ups.",
+                           "اگر پتا چھوٹا ہے یا اردگرد بہت کچھ ہے تو زوم کریں تاکہ پتا پوری تصویر میں ہو۔")
+                ) if zoom_available else 100
+                if zoom < 100:
+                    photo = zoom_center(photo, zoom / 100)
+                    image_bytes = to_jpeg_bytes(photo)
+                st.image(photo, width="stretch",
                          caption=f"{L('True answer', 'اصل جواب')}: {label_text(true_label)}" if true_label else None)
             except InvalidImageError:
                 st.error(L("Could not read this file as an image. Please use a JPG or PNG photo.",
@@ -231,11 +262,24 @@ with col_out:
                             f'<div class="ks-resbody">{esc(info["summary_ur" if UR else "summary_en"])}'
                             f'{sure_box(conf, "ok", thr) if EXPERT else ""}</div>', unsafe_allow_html=True)
             elif status == "uncertain":
-                alts = ", ".join(f"<b>{esc(label_text(l))}</b>" for l, _ in pred["top_k"])
+                others = [f"<b>{esc(label_text(l))}</b>" for l, p in pred["top_k"][1:]
+                          if p >= 0.05 and l != load_config().get("not_a_leaf_label", "Not_a_leaf")]
+                others_html = (f'<div style="margin-top:.3rem;font-size:.9rem;color:#4F5D55">'
+                               f'{L("Other possibilities", "دوسرے امکانات")}: {" · ".join(others)}</div>') if others else ""
+                tip = (L("Tip: use <b>Zoom in on the leaf</b> on the left so the leaf fills the picture, or take a closer "
+                         "photo of one leaf in daylight. The AI is more sure on close-ups.",
+                         "مشورہ: بائیں طرف <b>پتے پر زوم کریں</b> استعمال کریں تاکہ پتا پوری تصویر میں ہو، یا دن کی روشنی "
+                         "میں ایک پتے کی قریب سے تصویر لیں۔") if zoom_available else
+                       L("Tip: take a closer photo of one leaf in daylight, so the leaf fills the picture.",
+                         "مشورہ: دن کی روشنی میں ایک پتے کی قریب سے تصویر لیں۔"))
                 st.markdown(banner("retake", L("Not sure — please take a clearer photo", "یقین نہیں — صاف تصویر لیں"),
                                    L("Do not spray based on this result", "اس نتیجے پر اسپرے نہ کریں")) +
-                            f'<div class="ks-resbody">{L("It might be one of", "شاید یہ ہو")}: {alts}'
-                            f'{sure_box(conf, status, thr)}</div>', unsafe_allow_html=True)
+                            f'<div class="ks-resbody"><div style="font-size:.9rem;color:#4F5D55">'
+                            f'{L("Most likely", "زیادہ امکان")}</div>'
+                            f'<div class="ks-result-title" style="font-size:1.35rem">{esc(label_text(label))}</div>'
+                            f'{others_html}{sure_box(conf, status, thr)}'
+                            f'<div class="ks-note" style="margin-top:.7rem">💡 {tip}</div></div>',
+                            unsafe_allow_html=True)
             else:
                 name, todo = farm.level_text(level, LANG)
                 title = f"{name}: {todo}" if level != "ok" else L("Healthy leaf — no action needed", "صحت مند پتا — کسی علاج کی ضرورت نہیں")
