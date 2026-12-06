@@ -25,7 +25,8 @@ FIG = REPORTS / "figures"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 SHORT = {"E1_baseline_rf": "E1 RF baseline", "E2_frozen_effnet": "E2 frozen CNN",
          "E3_finetuned_effnet": "E3 fine-tuned CNN", "E4_field_adapted_effnet": "E4 + field data",
-         "E5_field_adapted_tta": "E5 E4 + TTA"}
+         "E5_field_adapted_tta": "E5 E4 + TTA", "E6_b0_field_recipe": "E6 B0 + field recipe",
+         "E7_convnext_field_recipe": "E7 ConvNeXt + recipe", "E8_ensemble": "E8 ensemble E6+E7"}
 METRICS = [("accuracy", "Accuracy"), ("precision_macro", "Precision"), ("recall_macro", "Recall"),
            ("f1_macro", "F1 (macro)")]
 
@@ -43,14 +44,14 @@ def name(label: str) -> str:
 def comparison(exps):
     keys = list(exps)
     x = np.arange(len(keys))
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(max(12, 1.6 * len(keys) * 2), 4.4), sharey=True)
     for ax, (metric, title) in zip(axes, [("accuracy", "Accuracy"), ("f1_macro", "Macro F1-score")]):
         for off, (ts, color, lbl) in zip((-0.2, 0.2), (("lab_test", BLUE, "Lab test"), ("field_test", ORANGE, "Field test"))):
             vals = [exps[k][ts][metric] for k in keys]
             bars = ax.bar(x + off, vals, 0.38, color=color, label=lbl)
             for b, v in zip(bars, vals):
-                ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"{v:.1%}", ha="center", fontsize=8)
-        ax.set_xticks(x, [SHORT.get(k, k) for k in keys], rotation=15)
+                ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"{v:.1%}", ha="center", fontsize=7)
+        ax.set_xticks(x, [SHORT.get(k, k) for k in keys], rotation=25, ha="right")
         ax.set_ylim(0, 1.08)
         ax.set_title(title)
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
@@ -83,20 +84,22 @@ def confusion(exp, ts, classes, fname, title):
 
 
 def curves(exps):
-    fig, ax = plt.subplots(figsize=(7, 4))
-    for key, color in (("E2_frozen_effnet", BLUE), ("E3_finetuned_effnet", ORANGE), ("E4_field_adapted_effnet", AQUA)):
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for key, color in (("E2_frozen_effnet", BLUE), ("E3_finetuned_effnet", ORANGE), ("E4_field_adapted_effnet", AQUA),
+                       ("E6_b0_field_recipe", "#8E44AD"), ("E7_convnext_field_recipe", "#C0392B")):
         hist = exps.get(key, {}).get("history", [])
         if not hist:
             continue
-        ax.plot([h["epoch"] for h in hist], [h["val_acc_lab"] for h in hist], "-o", color=color, lw=2,
+        epochs = list(range(1, len(hist) + 1))          # v2 runs have two stages; number epochs continuously
+        ax.plot(epochs, [h["val_acc_lab"] for h in hist], "-o", color=color, lw=2, ms=3,
                 label=f"{SHORT[key]} · lab val")
         if "val_acc_field" in hist[0]:
-            ax.plot([h["epoch"] for h in hist], [h["val_acc_field"] for h in hist], "--s", color=color, lw=2,
+            ax.plot(epochs, [h["val_acc_field"] for h in hist], "--s", color=color, lw=2, ms=3,
                     label=f"{SHORT[key]} · field val")
     ax.set_xlabel("Epoch")
     ax.set_ylabel("Validation accuracy")
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=7, ncol=2)
     fig.tight_layout()
     fig.savefig(FIG / "training_curves.png", dpi=180)
     plt.close(fig)

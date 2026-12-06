@@ -1,12 +1,16 @@
 """
 Crop-leaf disease inference for KisanSathi AI.
 
-Loads the EfficientNet-B0 model trained by ``ml/train.py`` (weights in ``models/``)
-and exposes:
+Loads the trained model(s) described by ``models/model_config.json`` and exposes:
 
 * ``predict(image)``  -> a :class:`Prediction` with the top-k classes, the decision
-  status (``ok`` / ``uncertain`` / ``not_leaf``) and the raw probabilities.
+  status (``ok`` / ``uncertain`` / ``not_leaf``) and the latency.
 * ``gradcam(image)``  -> a heat-map overlay showing which pixels drove the decision.
+
+The config either describes one EfficientNet-B0 (``ml/train.py``, E1-E5 format) or a list of
+``members`` (``ml/evaluate_v2.py``): each member is a network with its own input size, and the
+deployed prediction is the weighted average of the members' probabilities over the configured
+test-time views (e.g. centre crop + its mirror image).
 
 There are deliberately **no hard-coded fallback answers**: if the model is missing
 or the input is not a usable image, an exception is raised and the UI reports it.
@@ -27,8 +31,9 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_DIR = PROJECT_ROOT / "models"
-WEIGHTS_PATH = MODEL_DIR / "kisansathi_efficientnet_b0.pt"
+WEIGHTS_PATH = MODEL_DIR / "kisansathi_efficientnet_b0.pt"      # E1-E5 single-model format
 CONFIG_PATH = MODEL_DIR / "model_config.json"
+TIMM_NAMES = {"convnext_tiny": "convnext_tiny.fb_in22k_ft_in1k"}
 
 
 class ModelNotAvailableError(RuntimeError):
@@ -42,7 +47,7 @@ class InvalidImageError(ValueError):
 @dataclass
 class Prediction:
     label: str                       # top-1 class name (model label)
-    confidence: float                # top-1 softmax probability
+    confidence: float                # top-1 probability
     status: str                      # "ok" | "uncertain" | "not_leaf"
     top_k: list = field(default_factory=list)   # [(label, prob), ...]
     threshold: float = 0.5
@@ -50,7 +55,7 @@ class Prediction:
 
 
 # ----------------------------------------------------------------------------
-# Model loading
+# Config & model loading
 # ----------------------------------------------------------------------------
 @lru_cache(maxsize=1)
 def load_config() -> dict:
@@ -59,27 +64,64 @@ def load_config() -> dict:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def load_model():
-    """Builds the network and loads trained weights (cached for the process lifetime)."""
-    import torch
-    import torch.nn as nn
-    from torchvision import models
+def members(cfg: dict | None = None) -> list[dict]:
+    """The networks to run. Old single-model configs are mapped onto the same structure."""
+    cfg = cfg or load_config()
+    if cfg.get("members"):
+        return cfg["members"]
+    return [{"arch": cfg.get("architecture", "efficientnet_b0"), "weights": WEIGHTS_PATH.name,
+             "img_size": cfg["img_size"], "resize": cfg["resize"], "weight": 1.0}]
 
-    if not WEIGHTS_PATH.exists():
-        raise ModelNotAvailableError(f"Model weights not found at {WEIGHTS_PATH}. Train the model with ml/train.py.")
+
+def views(cfg: dict | None = None) -> list[str]:
+    cfg = cfg or load_config()
+    if cfg.get("views"):
+        return list(cfg["views"])
+    return ["center", "center_flip"] if cfg.get("tta") else ["center"]
+
+
+def build_network(arch: str, num_classes: int):
+    import torch.nn as nn
+    if arch == "efficientnet_b0":
+        from torchvision import models
+        net = models.efficientnet_b0(weights=None)
+        net.classifier = nn.Sequential(nn.Dropout(0.3), nn.Linear(net.classifier[1].in_features, num_classes))
+        return net
+    if arch in TIMM_NAMES:
+        import timm
+        return timm.create_model(TIMM_NAMES[arch], pretrained=False, num_classes=num_classes)
+    raise ValueError(f"Unknown architecture '{arch}'")
+
+
+@lru_cache(maxsize=1)
+def load_models() -> list:
+    """[(member_config, network)] with trained weights loaded (cached for the process lifetime)."""
+    import torch
+
     cfg = load_config()
-    model = models.efficientnet_b0(weights=None)
-    model.classifier = nn.Sequential(nn.Dropout(0.3), nn.Linear(model.classifier[1].in_features, cfg["num_classes"]))
-    state = torch.load(WEIGHTS_PATH, map_location="cpu", weights_only=True)
-    model.load_state_dict(state)
-    model.eval()
     torch.set_num_threads(max(1, min(4, torch.get_num_threads())))
-    return model
+    loaded = []
+    for m in members(cfg):
+        path = MODEL_DIR / m["weights"]
+        if not path.exists():
+            raise ModelNotAvailableError(f"Model weights not found at {path}. Train the model with ml/train.py.")
+        net = build_network(m["arch"], cfg["num_classes"])
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        net.load_state_dict({k: v.float() for k, v in state.items()})    # weights may be stored as fp16
+        loaded.append((m, net.eval()))
+    return loaded
+
+
+def load_model():
+    """The main network (first member); kept for callers that warm up or inspect a single model."""
+    return load_models()[0][1]
 
 
 def is_model_available() -> bool:
-    return WEIGHTS_PATH.exists() and CONFIG_PATH.exists()
+    try:
+        return CONFIG_PATH.exists() and all((MODEL_DIR / m["weights"]).exists() for m in members())
+    except (OSError, ValueError, KeyError):
+        return False
 
 
 # ----------------------------------------------------------------------------
@@ -107,36 +149,42 @@ def to_pil(image_input) -> Image.Image:
         raise InvalidImageError(f"Could not read the image: {exc}") from exc
 
 
-def _transform():
+def view_tensor(img: Image.Image, view: str, size: int, resize: int):
+    """Same views as ml/train_v2.py: 'center' = resize + centre crop, 'full' = whole image squashed; '_flip' mirrors."""
     from torchvision import transforms as T
     cfg = load_config()
-    return T.Compose([T.Resize(cfg["resize"]), T.CenterCrop(cfg["img_size"]),
-                      T.ToTensor(), T.Normalize(cfg["mean"], cfg["std"])])
+    base = [T.Resize(resize), T.CenterCrop(size)] if view.startswith("center") else [T.Resize((size, size))]
+    x = T.Compose(base + [T.ToTensor(), T.Normalize(cfg["mean"], cfg["std"])])(img).unsqueeze(0)
+    return x.flip(dims=[3]) if view.endswith("flip") else x
 
 
 def _tensor(img: Image.Image):
-    return _transform()(img).unsqueeze(0)
+    m = members()[0]
+    return view_tensor(img, "center", m["img_size"], m["resize"])
 
 
 # ----------------------------------------------------------------------------
 # Prediction
 # ----------------------------------------------------------------------------
 def predict_proba(image_input) -> np.ndarray:
-    """Softmax probabilities over all classes (with flip-TTA if the model was deployed with it)."""
+    """Probabilities over all classes: weighted average over ensemble members and test-time views."""
     import torch
-    cfg, model = load_config(), load_model()
-    x = _tensor(to_pil(image_input))
+    img = to_pil(image_input)
+    total, weight_sum = None, 0.0
     with torch.inference_mode():
-        prob = model(x).softmax(1)
-        if cfg.get("tta"):
-            prob = 0.5 * (prob + model(torch.flip(x, dims=[3])).softmax(1))
-    return prob[0].numpy()
+        for m, net in load_models():
+            batch = torch.cat([view_tensor(img, v, m["img_size"], m["resize"]) for v in views()])
+            prob = net(batch).softmax(1).mean(0)
+            w = float(m.get("weight", 1.0))
+            total = prob * w if total is None else total + prob * w
+            weight_sum += w
+    return (total / weight_sum).numpy()
 
 
 def predict(image_input, k: int = 3) -> Prediction:
     import time
     cfg = load_config()
-    load_model()  # one-time load is excluded from the reported inference latency
+    load_models()  # one-time load is excluded from the reported inference latency
     t0 = time.perf_counter()
     probs = predict_proba(image_input)
     latency = time.perf_counter() - t0
@@ -157,30 +205,37 @@ def predict(image_input, k: int = 3) -> Prediction:
 # ----------------------------------------------------------------------------
 # Explainability: Grad-CAM
 # ----------------------------------------------------------------------------
+def _cam_layer(net):
+    if hasattr(net, "features"):        # torchvision EfficientNet
+        return net.features[-1]
+    if hasattr(net, "stages"):          # timm ConvNeXt
+        return net.stages[-1]
+    raise ValueError("No Grad-CAM layer known for this network")
+
+
 def gradcam(image_input, class_index: int | None = None, alpha: float = 0.45) -> Image.Image:
     """
-    Gradient-weighted Class Activation Map on the last convolutional block.
+    Gradient-weighted Class Activation Map on the last convolutional block of the main network.
     Returns the (resized, centre-cropped) input with a heat-map overlay.
     """
     import torch
     from matplotlib import colormaps
 
-    cfg, model = load_config(), load_model()
+    m, net = load_models()[0]
     img = to_pil(image_input)
-    x = _tensor(img).requires_grad_(False)
-    target_layer = model.features[-1]
+    x = view_tensor(img, "center", m["img_size"], m["resize"])
     store = {}
 
     def fwd_hook(_m, _i, out):
         store["act"] = out
         out.register_hook(lambda g: store.__setitem__("grad", g))
 
-    handle = target_layer.register_forward_hook(fwd_hook)
+    handle = _cam_layer(net).register_forward_hook(fwd_hook)
     try:
         with torch.enable_grad():
-            logits = model(x)
+            logits = net(x)
             idx = int(logits.argmax(1)) if class_index is None else class_index
-            model.zero_grad(set_to_none=True)
+            net.zero_grad(set_to_none=True)
             logits[0, idx].backward()
     finally:
         handle.remove()
@@ -190,8 +245,8 @@ def gradcam(image_input, class_index: int | None = None, alpha: float = 0.45) ->
     cam = torch.relu((weights * act).sum(0)).numpy()
     cam = cam / (cam.max() + 1e-8)
 
-    size = cfg["img_size"]
-    resized = img.resize(_resize_dims(img, cfg["resize"]), Image.BILINEAR)
+    size = m["img_size"]
+    resized = img.resize(_resize_dims(img, m["resize"]), Image.BILINEAR)
     left, top = (resized.width - size) // 2, (resized.height - size) // 2
     base = resized.crop((left, top, left + size, top + size))  # same view the model saw
     heat = Image.fromarray(np.uint8(cam * 255)).resize((size, size), Image.BILINEAR)

@@ -4,6 +4,7 @@
 streamlit>=1.58
 torch>=2.2
 torchvision>=0.17
+timm>=1.0          # ConvNeXt backbone (E7/E8)
 numpy
 pandas
 pillow

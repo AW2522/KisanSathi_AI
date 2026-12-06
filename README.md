@@ -115,6 +115,7 @@ reports/                   metrics.json, results_table.md, figures/
 assets/voice/              pre-generated Urdu/English advisories (works offline)
 assets/test_samples/       held-out test images (never used in training) for the demo
 tests/                     pytest suite (model, knowledge base, accounts, scans, tasks)
+poster/                    A4 exhibition poster: poster.html → KisanSathi_poster.png (300 dpi) + .pdf (python poster/render.py)
 ```
 
 ## 6. How to run
