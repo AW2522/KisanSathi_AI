@@ -1,5 +1,7 @@
 # Runtime dependencies for the Streamlit app (python -m pip install -r requirements.txt)
-streamlit>=1.40
+# CPU-only PyTorch: the default Linux wheel pulls ~2 GB of CUDA libraries that a CPU server never uses.
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.58
 torch>=2.2
 torchvision>=0.17
 numpy

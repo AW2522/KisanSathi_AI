@@ -29,6 +29,9 @@ METRIC_NAMES = {"accuracy": "Accuracy", "precision_macro": "Precision (macro)", 
 
 hero("Model Performance" if lang == "en" else "ماڈل کی کارکردگی",
      "Measured on held-out test images the model never saw during training.", pill="Evidence of evaluation")
+st.markdown('<div class="ks-note">🛡 <b>Expert view.</b> Exact scores for agri experts and evaluators. '
+            'Farmers see the same result in plain words (Very sure / Fairly sure / Not sure).</div>',
+            unsafe_allow_html=True)
 
 if not METRICS.exists():
     st.warning("reports/metrics.json not found. Run `python ml/train.py` to train and evaluate the model.")

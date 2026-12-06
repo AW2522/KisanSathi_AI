@@ -85,17 +85,26 @@ matrices, training history) is in [`reports/metrics.json`](reports/metrics.json)
 
 ## 5. Project structure
 ```
-app.py                     Streamlit entry point (sidebar, language, navigation)
+app.py                     entry point: sign-in gate, dark sidebar navigation, top bar (search, language, bell, account)
 views/
-  diagnose.py              photo → prediction → result card, voice, treatment, Grad-CAM, history
-  performance.py           metrics, experiment comparison, confusion matrix, per-class table, curves
-  about.py                 problem, pipeline diagram, datasets, algorithm justification, limitations
+  login.py                 sign in / create account with mobile number + 4-digit PIN, Farmer or Agri-expert role, demo
+  home.py                  dashboard from the user's own scans: stats, 3-step scan card, today's tasks, recent scans, charts
+  scan.py                  photo → prediction → traffic-light result, "how sure", voice, treatment, Grad-CAM,
+                           re-spray reminder, "was this correct?" feedback, before/after per field
+  my_scans.py              full scan history with photos, filters, CSV export, delete
+  library.py               all 38 classes with a real test photo, urgency, treatment and voice
+  performance.py           (expert view) metrics, experiment comparison, confusion matrix, per-class table, curves
+  about.py                 (expert view) problem, pipeline diagram, datasets, algorithm justification, limitations
+  settings.py              profile, role, language, voice, change PIN, delete account
 utils/
   disease_detector.py      loads the trained model, preprocessing, top-k prediction, threshold, Grad-CAM
+  db.py                    SQLite accounts + scans (salted scrypt PIN hashes, lock-out, per-user queries)
+  farm.py                  traffic-light levels, "how sure" wording, tasks, notifications, stats, trends
+  session.py               signed-in user, language helper, page paths
   knowledge.py             disease knowledge base access (Urdu + English)
   tts_engine.py            neural TTS (edge-tts) with offline pre-generated audio
   i18n.py                  UI strings in English and Urdu
-  ui.py                    theme CSS and small HTML components
+  ui.py                    theme CSS and HTML components
 ml/
   train.py                 full data → training → evaluation pipeline (E1–E5)
   make_figures.py          report/slide figures + markdown results table from metrics.json
@@ -105,7 +114,7 @@ models/                    trained weights + model_config.json (class names, pre
 reports/                   metrics.json, results_table.md, figures/
 assets/voice/              pre-generated Urdu/English advisories (works offline)
 assets/test_samples/       held-out test images (never used in training) for the demo
-tests/test_core.py         pytest suite
+tests/                     pytest suite (model, knowledge base, accounts, scans, tasks)
 ```
 
 ## 6. How to run
@@ -113,7 +122,21 @@ tests/test_core.py         pytest suite
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
-Open http://localhost:8501 → **Diagnose** → upload / camera / *Test images*.
+Open http://localhost:8501, create an account (mobile number + 4-digit PIN) or press **Try the demo**,
+then **Scan a Leaf** → camera / upload / *Try a sample*.
+
+Accounts and scans are stored in `data/kisansathi.db` (SQLite, git-ignored). PINs are stored only as salted
+scrypt hashes, and 5 wrong PINs lock an account for 5 minutes. Set `KISANSATHI_DB` to use another file.
+
+### Deploy on Streamlit Community Cloud
+1. Push this repository to GitHub (the 16 MB model is included).
+2. On https://share.streamlit.io choose **Create app → Deploy a public app from GitHub**,
+   pick the repository, branch `main`, main file `app.py`.
+3. Under **Advanced settings** choose Python **3.12**, then **Deploy**. The first build takes a few minutes
+   (`requirements.txt` installs the CPU-only PyTorch build).
+
+Note: Streamlit Cloud's disk is temporary, so accounts and scans are reset when the app restarts or sleeps.
+That is fine for a demo; for permanent storage, point `utils/db.py` at a hosted Postgres (e.g. Supabase).
 
 Run the tests:
 ```bash

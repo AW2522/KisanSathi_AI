@@ -19,3 +19,7 @@ ml/cache/
 # Virtual Environments
 venv/
 .venv/
+
+# Local user database (accounts + scans)
+data/*.db
+data/*.db-journal
