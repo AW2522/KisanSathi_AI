@@ -123,7 +123,8 @@ with col_in:
                 src = st.radio(L("Image source", "تصویر کا ذریعہ"), ["field", "lab"], horizontal=True,
                                format_func=lambda s: L("Real field photos", "کھیت کی تصاویر") if s == "field"
                                else L("Lab photos", "لیبارٹری کی تصاویر"))
-                pool = [s for s in samples if s["source"] == src]
+                pool = sorted((s for s in samples if s["source"] == src),
+                              key=lambda s: (label_text(s["true_label"]), s["file"]))    # alphabetical, easy to browse
                 choice = st.selectbox(L("Choose a test image", "تصویر منتخب کریں"), range(len(pool)),
                                       format_func=lambda i: f"{label_text(pool[i]['true_label'])} · #{i + 1}")
                 image_bytes = (SAMPLES_DIR / pool[choice]["file"]).read_bytes()

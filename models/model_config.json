@@ -1,5 +1,5 @@
 {
- "architecture": "efficientnet_b0",
+ "architecture": "convnext_tiny",
  "num_classes": 39,
  "class_names": [
   "Apple___Apple_scab",
@@ -42,8 +42,8 @@
   "Tomato___healthy",
   "Not_a_leaf"
  ],
- "img_size": 224,
- "resize": 256,
+ "img_size": 288,
+ "resize": 320,
  "mean": [
   0.485,
   0.456,
@@ -54,8 +54,24 @@
   0.224,
   0.225
  ],
- "confidence_threshold": 0.65,
+ "members": [
+  {
+   "arch": "convnext_tiny",
+   "weights": "convnext_tiny.pt",
+   "img_size": 288,
+   "resize": 320,
+   "weight": 1.0
+  }
+ ],
+ "views": [
+  "center",
+  "center_flip",
+  "full",
+  "full_flip"
+ ],
  "tta": true,
+ "confidence_threshold": 0.7,
  "not_a_leaf_label": "Not_a_leaf",
- "trained_on": "PlantVillage + PlantDoc field crops + Imagenette (Not_a_leaf)"
+ "deployed_experiment": "E7_convnext_field_recipe",
+ "trained_on": "PlantVillage (+ field-background replacement) + PlantDoc field crops + Imagenette (Not_a_leaf)"
 }

@@ -189,50 +189,52 @@
         <h2>The AI model</h2>
         <div class="pipe">
           <div class="pst"><span class="k">DATA</span><div><b>66.6k images:</b> 54k lab leaves (PlantVillage), 8.5k farm photos (PlantDoc), 3.8k non-leaf</div></div>
-          <div class="pst"><span class="k">MODEL</span><div><b>EfficientNet-B0</b> fine-tuned from ImageNet: supervised transfer learning</div></div>
-          <div class="pst"><span class="k">FIELD</span><div><b>Field adaptation:</b> real farm photos mixed into training</div></div>
-          <div class="pst"><span class="k">SAFETY</span><div><b>Confidence check</b> + mirror-image TTA; unsure → “Retake”</div></div>
+          <div class="pst"><span class="k">MODEL</span><div><b>ConvNeXt-Tiny</b> fine-tuned from ImageNet-21k: supervised transfer learning</div></div>
+          <div class="pst"><span class="k">FIELD</span><div><b>Field recipe:</b> lab leaves pasted on real farm backgrounds + farm photos in every batch</div></div>
+          <div class="pst"><span class="k">SAFETY</span><div><b>Confidence check</b> + 4-view TTA; unsure → “Retake”</div></div>
         </div>
       </div>
       <div>
         <h2>Results (unseen images)</h2>
         <div class="kpis">
-          <div class="kpi hl"><div class="v">99.7<small>%</small></div><div class="l">accuracy on 11,649 lab test images</div></div>
-          <div class="kpi"><div class="v">0.994</div><div class="l">macro F1 (precision &amp; recall 0.994)</div></div>
-          <div class="kpi hl"><div class="v">81<small>%</small></div><div class="l">accuracy on farm photos when confident</div></div>
-          <div class="kpi"><div class="v">88<small>%</small></div><div class="l">farm photos with the right answer in the top 3</div></div>
+          <div class="kpi hl"><div class="v">99.4<small>%</small></div><div class="l">accuracy on 11,649 lab test images</div></div>
+          <div class="kpi"><div class="v">0.992</div><div class="l">macro F1 (precision 0.991, recall 0.992)</div></div>
+          <div class="kpi hl"><div class="v">84<small>%</small></div><div class="l">accuracy on farm photos when confident</div></div>
+          <div class="kpi"><div class="v">91<small>%</small></div><div class="l">farm photos with the right answer in the top 3</div></div>
         </div>
-        <div class="mnote">All 435 farm photos: 66%. The AI answers 64% of them at 81% accuracy and asks for a clearer photo on the rest.</div>
+        <div class="mnote">All 435 farm photos: 73%. The AI answers 74% of them at 84% accuracy and asks for a clearer photo on the rest.</div>
       </div>
       <div>
-        <h2>5 experiments</h2>
+        <h2>6 experiments</h2>
         <svg width="100%" viewBox="0 0 220 150" font-family="Inter, sans-serif" role="img"
-             aria-label="Farm-photo accuracy: random forest 2%, frozen CNN 22%, fine-tuned 29%, plus field photos 65%, plus TTA 66%">
+             aria-label="Farm-photo accuracy: random forest 2%, frozen CNN 22%, fine-tuned 29%, plus farm photos 65%, plus TTA 66%, ConvNeXt with field recipe 73% (deployed)">
           <text x="0" y="9" font-size="8.2" font-weight="700" fill="#fff">Accuracy on real farm photos</text>
-          <g stroke="rgba(255,255,255,.10)"><line x1="0" y1="60" x2="220" y2="60"/><line x1="0" y1="95" x2="220" y2="95"/></g>
+          <!-- bar height = acc% x 1.05 px, baseline y = 130; gridlines at 25 / 50 / 75 % -->
+          <g stroke="rgba(255,255,255,.10)"><line x1="0" y1="51.25" x2="220" y2="51.25"/><line x1="0" y1="77.5" x2="220" y2="77.5"/><line x1="0" y1="103.75" x2="220" y2="103.75"/></g>
           <line x1="0" y1="130" x2="220" y2="130" stroke="rgba(255,255,255,.35)"/>
-          <g font-size="6.5" fill="#7f9489"><text x="0" y="57">66%</text><text x="0" y="92">33%</text></g>
-          <!-- bar height = acc% x 1.05 px, baseline y = 130 -->
+          <g font-size="6" fill="#7f9489"><text x="0" y="49">75%</text><text x="0" y="75.5">50%</text><text x="0" y="101.75">25%</text></g>
           <g fill="#7FA594">
-            <path d="M22 130v-1.7h28v1.7z"/>
-            <path d="M62 130v-20.2a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v20.2z"/>
-            <path d="M102 130v-27.1a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v27.1z"/>
-            <path d="M142 130v-65.6a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v65.6z"/>
+            <path d="M12 130v-1.7h24v1.7z"/>
+            <path d="M47 130v-20.2a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v20.2z"/>
+            <path d="M82 130v-27.1a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v27.1z"/>
+            <path d="M117 130v-65.6a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v65.6z"/>
+            <path d="M152 130v-66.5a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v66.5z"/>
           </g>
-          <path d="M182 130v-66.5a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v66.5z" fill="#C9A227"/>
-          <g font-size="8" font-weight="700" fill="#fff" text-anchor="middle">
-            <text x="36" y="124">2%</text><text x="76" y="104">22%</text><text x="116" y="96">29%</text>
-            <text x="156" y="58">65%</text><text x="196" y="57" fill="#C9A227">66%</text>
+          <path d="M187 130v-74a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v74z" fill="#C9A227"/>
+          <g font-size="7.6" font-weight="700" fill="#fff" text-anchor="middle">
+            <text x="24" y="124">2%</text><text x="59" y="103">22%</text><text x="94" y="96">29%</text>
+            <text x="129" y="57.5">65%</text><text x="164" y="56.5">66%</text><text x="199" y="49" fill="#C9A227">73%</text>
           </g>
-          <g font-size="6.6" fill="#b9cbc1" text-anchor="middle">
-            <text x="36" y="139">Random</text><text x="36" y="147">forest</text>
-            <text x="76" y="139">Frozen</text><text x="76" y="147">CNN</text>
-            <text x="116" y="139">Fine-</text><text x="116" y="147">tuned</text>
-            <text x="156" y="139">+ Farm</text><text x="156" y="147">photos</text>
-            <text x="196" y="139" fill="#fff" font-weight="700">+ TTA</text><text x="196" y="147" fill="#fff" font-weight="700">deployed</text>
+          <g font-size="6.1" fill="#b9cbc1" text-anchor="middle">
+            <text x="24" y="139">Random</text><text x="24" y="147">forest</text>
+            <text x="59" y="139">Frozen</text><text x="59" y="147">CNN</text>
+            <text x="94" y="139">Fine-</text><text x="94" y="147">tuned</text>
+            <text x="129" y="139">+ Farm</text><text x="129" y="147">photos</text>
+            <text x="164" y="139">+ TTA</text><text x="164" y="147">(E5)</text>
+            <text x="199" y="139" fill="#fff" font-weight="700">ConvNeXt</text><text x="199" y="147" fill="#fff" font-weight="700">deployed</text>
           </g>
         </svg>
-        <div class="mnote" style="margin-top:3px">Lab accuracy stays 91–99.7% in all five; adding farm photos to training was the big jump.</div>
+        <div class="mnote" style="margin-top:3px">Lab accuracy stays 91–99.7% in all six; farm photos and the field recipe gave the big jumps.</div>
       </div>
     </section>
 
@@ -247,7 +249,7 @@
         <h2>Built with</h2>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">torchvision</span>
-          <span class="chip">EfficientNet-B0</span><span class="chip">Grad-CAM</span><span class="chip">scikit-learn</span>
+          <span class="chip">ConvNeXt-Tiny (timm)</span><span class="chip">Grad-CAM</span><span class="chip">scikit-learn</span>
           <span class="chip">Streamlit</span><span class="chip">SQLite</span><span class="chip">Altair</span>
           <span class="chip">Edge neural TTS (Urdu)</span><span class="chip">Kaggle GPU</span>
         </div>

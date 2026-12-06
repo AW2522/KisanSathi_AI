@@ -118,7 +118,7 @@ def main():
         res = {"description": cand["description"], "view_set": cand["view_set"],
                "members": [{"arch": a, "weight": w} for a, w in cand["members"]],
                "validation": {"field_acc": acc(pv, yv), "lab_acc": acc(*combined(cand, "val_lab")),
-                              "threshold": t}}
+                              "threshold": t, "selective_curve": selective_curve(pv, yv)}}
         if "history" in cand:
             res["history"], res["train_seconds"] = cand["history"], cand["train_seconds"]
         for split in ("lab_test", "field_test"):
@@ -168,8 +168,11 @@ def main():
            "not_a_leaf_label": old.get("not_a_leaf_label", "Not_a_leaf"), "deployed_experiment": chosen,
            "trained_on": "PlantVillage (+ field-background replacement) + PlantDoc field crops + Imagenette (Not_a_leaf)"}
     (ROOT / "models" / "model_config.json").write_text(json.dumps(cfg, indent=1))
+    train_min = sum(runs[a]["meta"]["train_seconds"] for a, w in cand["members"] if w) / 60
     report["deployment"].update({"final_experiment": chosen, "tta": cfg["tta"], "views": cfg["views"],
                                  "confidence_threshold": cfg["confidence_threshold"],
+                                 "val_selective_curve": exp["validation"]["selective_curve"],
+                                 "total_minutes": round(train_min, 1),
                                  "threshold_rule": "smallest confidence at which accepted field-validation "
                                                    "predictions (per-photo split) reach >= 90% accuracy",
                                  "selection_rule": "highest 0.65*field + 0.35*lab validation accuracy, "

@@ -22,6 +22,9 @@ EXP_SHORT = {
     "E3_finetuned_effnet": "E3 · EfficientNet fine-tuned",
     "E4_field_adapted_effnet": "E4 · + field adaptation",
     "E5_field_adapted_tta": "E5 · E4 + TTA",
+    "E6_b0_field_recipe": "E6 · EfficientNet + field recipe",
+    "E7_convnext_field_recipe": "E7 · ConvNeXt + field recipe",
+    "E8_ensemble": "E8 · E6 + E7 ensemble",
 }
 EXP_COLORS = ["#257de0", "#f47230", "#00b894"]          # categorical slots 1-3 (validated palette)
 METRIC_NAMES = {"accuracy": "Accuracy", "precision_macro": "Precision (macro)", "recall_macro": "Recall (macro)",
@@ -140,6 +143,12 @@ with tab_cmp:
         pts.append(f"**Field adaptation:** adding real field leaves to training (E4) "
                    f"{moved(e3['field_test']['accuracy'], e4['field_test']['accuracy'])} on the field test set, and "
                    f"{moved(e3['lab_test']['accuracy'], e4['lab_test']['accuracy'])} on the lab test set.")
+    e5, e7 = exps.get("E5_field_adapted_tta"), exps.get("E7_convnext_field_recipe")
+    if e5 and e7:
+        pts.append(f"**Field recipe + stronger backbone:** pasting lab leaves onto real field backgrounds, phone-camera "
+                   f"degradations, class-balanced field batches and ConvNeXt-Tiny (E7) "
+                   f"{moved(e5['field_test']['accuracy'], e7['field_test']['accuracy'])} on real field photos compared "
+                   f"with E5, and {moved(e5['lab_test']['accuracy'], e7['lab_test']['accuracy'])} on the lab test set.")
     nl = final["lab_test"]["per_class"].get("Not_a_leaf")
     if nl:
         pts.append(f"Non-leaf photos are rejected with recall {pct(nl['recall'])} and precision {pct(nl['precision'])}, "
@@ -195,25 +204,34 @@ with tab_cls:
 # ---------------------------------------------------------------- training curves
 with tab_train:
     rows = []
-    for key in ("E2_frozen_effnet", "E3_finetuned_effnet", "E4_field_adapted_effnet"):
-        for h in exps.get(key, {}).get("history", []):
+    curve_keys = ("E3_finetuned_effnet", "E4_field_adapted_effnet", "E6_b0_field_recipe", "E7_convnext_field_recipe")
+    for key in curve_keys:
+        # v2 runs restart the epoch count in each stage, so number the epochs continuously
+        for n, h in enumerate(exps.get(key, {}).get("history", []), start=1):
             for col, lbl in (("val_acc_lab", "lab validation"), ("val_acc_field", "field validation")):
                 if col in h:
-                    rows.append({"Run": f"{EXP_SHORT[key].split(' · ')[0]} · {lbl}", "Epoch": h["epoch"],
+                    rows.append({"Run": EXP_SHORT[key], "Validation set": lbl, "Epoch": n,
                                  "Accuracy": h[col], "Train loss": h["train_loss"]})
     if rows:
         tdf = pd.DataFrame(rows)
         runs = list(dict.fromkeys(tdf["Run"]))
-        palette = (EXP_COLORS + ["#f2a600", "#6a4ce2"])[:len(runs)]
-        line = (alt.Chart(tdf).mark_line(point=alt.OverlayMarkDef(size=60, filled=True), strokeWidth=2)
+        palette = (EXP_COLORS + ["#f2a600"])[:len(runs)]          # one hue per experiment
+        line = (alt.Chart(tdf).mark_line(point=alt.OverlayMarkDef(size=50, filled=True), strokeWidth=2)
                 .encode(x=alt.X("Epoch:O"), y=alt.Y("Accuracy:Q", scale=alt.Scale(zero=False), axis=alt.Axis(format="%")),
                         color=alt.Color("Run:N", scale=alt.Scale(domain=runs, range=palette),
-                                        legend=alt.Legend(orient="top", title=None)),
-                        tooltip=["Run", "Epoch", alt.Tooltip("Accuracy:Q", format=".2%"),
+                                        legend=alt.Legend(orient="top", title=None, labelLimit=260)),
+                        strokeDash=alt.StrokeDash("Validation set:N",
+                                                  scale=alt.Scale(domain=["lab validation", "field validation"],
+                                                                  range=[[1, 0], [5, 3]]),
+                                                  legend=alt.Legend(orient="top", title=None)),
+                        detail="Validation set:N",
+                        tooltip=["Run", "Validation set", "Epoch", alt.Tooltip("Accuracy:Q", format=".2%"),
                                  alt.Tooltip("Train loss:Q", format=".4f")])
                 .properties(height=340))
         st.altair_chart(line.configure_view(stroke=None), width="stretch")
-        st.caption("Validation accuracy after each epoch; the best epoch's weights are kept.")
+        st.caption("Validation accuracy after each epoch (solid = lab, dashed = field); the best epoch's weights are kept. "
+                   "For E6/E7, epochs 11–13 are the field-focused second stage, and field validation uses whole photos "
+                   "the model never trained on (per-photo split), so it is stricter than E3/E4's.")
         secs = {EXP_SHORT[k]: exps[k].get("train_seconds") for k in exps if exps[k].get("train_seconds")}
         st.caption("Training time (GPU): " + " · ".join(f"{k}: {v / 60:.1f} min" for k, v in secs.items()))
 

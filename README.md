@@ -20,14 +20,17 @@ names, which excludes farmers who mainly understand spoken Urdu.
   Urdu/English voice advisory, Grad-CAM heat-map. *Not a leaf* and *uncertain* are explicit outcomes.
 
 ## 2. ML approach
-| Stage | Details |
+Supervised transfer learning: an ImageNet-pretrained CNN is fine-tuned on labelled leaf photos.
+
+| Stage | Details (deployed model E7) |
 |---|---|
-| Model | **EfficientNet-B0** (torchvision) pretrained on ImageNet, new 39-way head (38 PlantVillage classes + `Not_a_leaf`) |
-| Training | Full fine-tuning with AdamW + OneCycle LR, label smoothing 0.1, mixed precision, best-epoch selection on validation |
-| Augmentation | random resized crop, flips, rotation, colour jitter, blur, grayscale, random erasing (simulates field conditions) |
-| Domain adaptation | second fine-tuning stage on PlantVillage **+ real field leaf crops from PlantDoc** |
-| Rejection | `Not_a_leaf` class (Imagenette photos) + confidence threshold calibrated on field validation data |
-| Explainability | Grad-CAM on the last convolutional block |
+| Model | **ConvNeXt-Tiny** (timm `convnext_tiny.fb_in22k_ft_in1k`, pretrained on ImageNet-21k), new 39-way head (38 PlantVillage classes + `Not_a_leaf`), 288 px input |
+| Training | AdamW + OneCycle LR, label smoothing 0.1, mixed precision; stage A (10 epochs, 50 % field photos per batch) then a field-focused stage B (3 epochs, 70 % field, lr/5); best epoch chosen on 0.35·lab + 0.65·field validation accuracy |
+| Field recipe | PlantVillage leaves are **cut out and pasted onto real field backgrounds** (from PlantDoc training photos), photos are degraded like phone pictures (JPEG, low resolution, blur), field crops are sampled class-balanced |
+| Validation | PlantDoc training photos split 85/15 **per photo**, so validation leaves never share a photo with training leaves |
+| Rejection | `Not_a_leaf` class (Imagenette photos) + confidence threshold (70 %) chosen on field validation data |
+| Test-time | average of 4 views: centre crop, its mirror image, whole image, its mirror image |
+| Explainability | Grad-CAM on the last convolutional stage |
 
 ### Experiments (same label space, same test sets)
 | ID | Model |
@@ -37,6 +40,10 @@ names, which excludes farmers who mainly understand spoken Urdu.
 | E3 | EfficientNet-B0, full fine-tuning + strong augmentation |
 | E4 | E3 + fine-tuning with real field leaves (PlantDoc train split) |
 | E5 | E4 + test-time augmentation (flip averaging) |
+| **E7** | **ConvNeXt-Tiny + field recipe** (`ml/train_v2.py`), test-time views chosen on validation (**deployed**) |
+
+E6 (EfficientNet-B0 with the same field recipe) and E8 (E6 + E7 ensemble) are supported by `ml/evaluate_v2.py`;
+they are added to the results when the E6 training run is available.
 
 ## 3. Datasets
 | Dataset | Use | Link |
@@ -45,12 +52,12 @@ names, which excludes farmers who mainly understand spoken Urdu.
 | PlantDoc (2,578 real field photos with leaf boxes) | leaves cropped → field fine-tuning + **field test** | https://huggingface.co/datasets/agyaatcoder/PlantDoc · paper https://doi.org/10.1145/3371158.3371196 |
 | Imagenette (everyday objects) | `Not_a_leaf` class | https://huggingface.co/datasets/johnowhitaker/imagenette2-320 |
 
-Splits: PlantVillage train → 90 % train / 10 % validation (stratified, seed 42); the official PlantVillage
-test split and the PlantDoc test split are used **only** for the final evaluation.
+Splits: PlantVillage train → 90 % train / 10 % validation (stratified, seed 42); PlantDoc train → 85 % / 15 %
+per photo (E7); the official PlantVillage test split and the PlantDoc test split are used **only** for the final evaluation.
 
 ## 4. Results
-Deployed model: **E5** (EfficientNet-B0 fine-tuned on PlantVillage + field leaves, flip-TTA), trained on a Kaggle T4 GPU
-in 35.4 min for the whole pipeline.
+Deployed model: **E7** (ConvNeXt-Tiny + field recipe, 4-view test-time augmentation), trained on a Kaggle T4 GPU in
+50 min. E1–E5 (EfficientNet-B0, `ml/train.py`) took 35.4 min for the whole pipeline.
 
 | Experiment | Test set | n | Accuracy | Precision | Recall | F1 (macro) | Top-3 |
 |---|---|---|---|---|---|---|---|
@@ -64,16 +71,22 @@ in 35.4 min for the whole pipeline.
 | E4 + field data | Field | 435 | 0.6529 | 0.6584 | 0.6533 | 0.6385 | 0.8828 |
 | E5 E4 + TTA | Lab | 11649 | 0.9967 | 0.9944 | 0.9943 | 0.9943 | 1.0000 |
 | E5 E4 + TTA | Field | 435 | 0.6621 | 0.6638 | 0.6604 | 0.6473 | 0.8782 |
+| **E7 ConvNeXt + field recipe** | Lab | 11649 | **0.9940** | 0.9914 | 0.9919 | **0.9916** | 1.0000 |
+| **E7 ConvNeXt + field recipe** | Field | 435 | **0.7333** | 0.7208 | 0.7305 | **0.7148** | **0.9103** |
 
 * **Lab test set** = 10,849 PlantVillage test images + 800 non-leaf images. **Field test set** = 435 leaves cropped from
   real farm photos (PlantDoc test split): different photographers, backgrounds and lighting from the training data.
 * **Improvement story:** the classical baseline collapses on field photos (1.6 %). A CNN trained on lab images alone (E3) reaches 99.7 %
   in the lab but only 28.7 % in the field (domain shift). Field adaptation (E4) raises field accuracy to 65.3 % (+36.6 pts)
-  with no loss in the lab, and TTA (E5) adds a little more (66.2 %, top-3 87.8 %).
-* **Safe answers:** with the deployed confidence threshold of 65%, the app answers 64.1% of field photos and
-  is right on **80.6%** of those; the rest get "not sure, retake the photo".
+  with no loss in the lab, and TTA (E5) adds a little more (66.2 %, top-3 87.8 %). The field recipe with a stronger
+  ConvNeXt backbone (E7) lifts field accuracy to **73.3 %** (+7.1 pts over E5, macro F1 0.647 → 0.715, top-3 91.0 %)
+  for a 0.3-pt drop on lab photos (99.7 % → 99.4 %).
+* **Safe answers:** with the deployed confidence threshold of 70 % (chosen on validation), the app answers 74.3 % of
+  field photos and is right on **84.2 %** of those; the rest get "not sure, retake the photo". (E5: 64.1 % answered,
+  80.6 % right.)
 * **Non-leaf rejection:** precision 100.0%, recall 100.0% on 800 unseen non-leaf photos.
-* Local CPU check: 0.15 s median inference per photo; 77/78 lab and 40/54 field held-out sample images correct.
+* Local CPU check (E7): 1.2 s median inference per photo (4 views); 78/78 lab and 47/54 field held-out sample images
+  correct (E5: 77/78 and 40/54).
 
 ![model comparison](reports/figures/model_comparison.png)
 
@@ -107,6 +120,9 @@ utils/
   ui.py                    theme CSS and HTML components
 ml/
   train.py                 full data → training → evaluation pipeline (E1–E5)
+  train_v2.py              field recipe training for EfficientNet-B0 / ConvNeXt-Tiny (E6, E7)
+  evaluate_v2.py           E6/E7/E8 evaluation, validation-based model choice, --deploy installs the winner
+  build_kernel.py          packages train_v2 as a single Kaggle script kernel
   make_figures.py          report/slide figures + markdown results table from metrics.json
   generate_voice.py        pre-generates the voice advisory for every class
 data/remedies_urdu.json    38 diseases + Not_a_leaf: names, severity, treatment, prevention (ur/en)
@@ -130,7 +146,7 @@ Accounts and scans are stored in `data/kisansathi.db` (SQLite, git-ignored). PIN
 scrypt hashes, and 5 wrong PINs lock an account for 5 minutes. Set `KISANSATHI_DB` to use another file.
 
 ### Deploy on Streamlit Community Cloud
-1. Push this repository to GitHub (the 16 MB model is included).
+1. Push this repository to GitHub (the deployed 56 MB ConvNeXt model is included; GitHub's limit is 100 MB).
 2. On https://share.streamlit.io choose **Create app → Deploy a public app from GitHub**,
    pick the repository, branch `main`, main file `app.py`.
 3. Under **Advanced settings** choose Python **3.12**, then **Deploy**. The first build takes a few minutes
@@ -157,11 +173,26 @@ python ml/make_figures.py
 On Kaggle the script can be uploaded unchanged as a *script* kernel with GPU and Internet enabled; it
 writes to `/kaggle/working`.
 
+Field recipe models (E6/E7) and deployment of the best one:
+```bash
+python ml/build_kernel.py convnext_tiny kernels/convnext     # or efficientnet_b0; add --smoke for a quick check
+kaggle kernels push -p kernels/convnext                      # ~50 min on a T4
+kaggle kernels output <user>/kisansathi-v2-convnext -p runs/convnext
+python ml/evaluate_v2.py runs/convnext [runs/b0]             # dry run: prints E6/E7/E8 test results
+python ml/evaluate_v2.py runs/convnext [runs/b0] --deploy    # installs the model chosen on validation
+python ml/make_figures.py
+```
+`--deploy` refuses to install a model whose lab validation accuracy is below 99 %.
+
 ## 8. Limitations
 * Field photos are much harder than lab photos (clutter, several leaves, shadows, some noisy PlantDoc labels),
   so field accuracy is clearly lower than lab accuracy. Low-confidence results are shown as *uncertain*.
 * Only the 14 PlantVillage crops are covered; wheat, rice, cotton and sugarcane are not yet included.
-* The PlantDoc *validation* split is made per leaf crop, so crops of the same photo can appear in both train and validation; field-validation accuracy (78.5 %) is therefore optimistic and the threshold calibration slightly lenient. The PlantDoc *test* split consists of different photos, so the reported test metrics are unaffected. A per-photo split is the fix.
+* E1–E5 used a PlantDoc *validation* split made per leaf crop (crops of one photo could be in both train and
+  validation), which made their field-validation accuracy optimistic. E7 fixes this with a per-photo split; the
+  PlantDoc *test* split was always separate photos, so all reported test metrics are unaffected.
+* About 1 in 4 field photos is answered with "not sure, retake the photo" at the 70 % threshold; that is the price of
+  84 % accuracy on the answers it gives.
 * One disease per photo; nutrient deficiencies and mixed infections are not modelled.
 * Treatment advice is general guidance; dosages must be checked on the product label or with an extension officer.
 
